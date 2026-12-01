@@ -37,19 +37,11 @@ class ManagerAvatarPicker extends StatelessWidget {
               height: 104,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: colors.primary.withValues(alpha: 0.06),
+                color: colors.surfaceContainer,
                 border: Border.all(
-                  color: colors.primary.withValues(alpha: 0.85),
-                  width: 2.5,
+                  color: image != null ? colors.primary : colors.border,
+                  width: 1.5,
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: colors.primary.withValues(alpha: 0.15),
-                    blurRadius: 16,
-                    offset: const Offset(0, 6),
-                    spreadRadius: 1,
-                  ),
-                ],
               ),
               child: ClipOval(
                 child: image != null
@@ -76,19 +68,12 @@ class ManagerAvatarPicker extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: colors.primary,
                   shape: BoxShape.circle,
-                  border: Border.all(color: colors.surface, width: 2.5),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.15),
-                      blurRadius: 6,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
+                  border: Border.all(color: colors.surface, width: 2),
                 ),
                 child: const Icon(
                   Icons.camera_alt_rounded,
                   size: 16,
-                  color: Colors.white,
+                  color: Color(0xFF0B0D14),
                 ),
               ),
             ),

@@ -139,84 +139,176 @@ class _ManagerMonthlySignaturesCalendarState
           }
         }
 
-        return MonthView(
-          controller: _eventController,
-          monthViewStyle: MonthViewStyle(
-            showBorder: false,
-            minMonth: _minMonth,
-            maxMonth: _maxMonth,
-            initialMonth: _currentMonth,
-            useAvailableVerticalSpace: true,
-            pagePhysics: const NeverScrollableScrollPhysics(),
-            pageViewPhysics: const PageScrollPhysics(),
-          ),
-          monthViewThemeSettings: MonthViewThemeSettings(
-            headerStyle: HeaderStyle(
-              leftIconConfig: IconDataConfig(color: colors.primary),
-              rightIconConfig: IconDataConfig(color: colors.primary),
-              decoration: BoxDecoration(color: colors.secondary),
-              headerTextStyle: typography.titleLarge.copyWith(
-                color: colors.primary,
-                fontWeight: FontWeight.bold,
-              ),
+        final monthPrefix = DateFormat('yyyy-MM').format(_currentMonth);
+        var monthTotalDays = 0;
+        var monthCompletedDays = 0;
+        for (final entry in attendanceMap.entries) {
+          if (entry.key.startsWith(monthPrefix)) {
+            monthTotalDays++;
+            final dep = entry.value.formattedDepartureTime?.trim();
+            if (dep != null &&
+                dep.isNotEmpty &&
+                dep != 'null' &&
+                dep != '00:00:00') {
+              monthCompletedDays++;
+            }
+          }
+        }
+
+        return Column(
+          children: [
+            _ManagerAttendanceSummaryBar(
+              totalDays: monthTotalDays,
+              completedDays: monthCompletedDays,
             ),
-          ),
-          monthViewBuilders: MonthViewBuilders(
-            weekDayBuilder: (day) => Material(
-              color: colors.grey,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 5.0),
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    border: Border(bottom: BorderSide(color: colors.primary)),
+            Expanded(
+              child: MonthView(
+                controller: _eventController,
+                monthViewStyle: MonthViewStyle(
+                  showBorder: false,
+                  minMonth: _minMonth,
+                  maxMonth: _maxMonth,
+                  initialMonth: _currentMonth,
+                  useAvailableVerticalSpace: true,
+                  pagePhysics: const NeverScrollableScrollPhysics(),
+                  pageViewPhysics: const PageScrollPhysics(),
+                ),
+                monthViewThemeSettings: MonthViewThemeSettings(
+                  headerStyle: HeaderStyle(
+                    leftIconConfig: IconDataConfig(
+                      color: colors.textSecondary,
+                      size: 20,
+                    ),
+                    rightIconConfig: IconDataConfig(
+                      color: colors.textSecondary,
+                      size: 20,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colors.surface,
+                      border: Border(bottom: BorderSide(color: colors.border)),
+                    ),
+                    headerTextStyle: typography.titleMedium.copyWith(
+                      color: colors.textPrimary,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                  child: Text(
-                    _weekDays[day % _weekDays.length],
-                    textAlign: TextAlign.center,
-                    maxLines: 1,
-                    style: typography.bodySmall,
+                ),
+                monthViewBuilders: MonthViewBuilders(
+                  weekDayBuilder: (day) => Material(
+                    color: colors.surfaceContainer,
+                    child: Center(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 8),
+                        child: Text(
+                          _weekDays[day % _weekDays.length],
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          style: typography.labelSmall.copyWith(
+                            color: colors.textSecondary,
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
+                  cellBuilder:
+                      (date, events, isToday, isInMonth, hideDaysNotInMonth) {
+                        if (!isInMonth) return const Center();
+
+                        if (state is ManagerAttendanceStateLoading) {
+                          return DayIndicator(day: date.day.toString());
+                        }
+
+                        final dateKey = _dateFormat.format(date);
+                        final dayEntry = attendanceMap[dateKey];
+
+                        return ManagerDayWidget(
+                          key: ValueKey(dateKey),
+                          date: date,
+                          dayData: dayEntry?.data,
+                          isToday: isToday,
+                          formattedAttendanceTime:
+                              dayEntry?.formattedAttendanceTime,
+                          formattedDepartureTime:
+                              dayEntry?.formattedDepartureTime,
+                        );
+                      },
+                  onPageChange: (date, pageIndex) {
+                    setState(() => _currentMonth = date);
+                    if (widget.employeeId != null) {
+                      context.read<ManagerAttendanceBloc>().add(
+                        LoadManagerAttendanceEvent(
+                          ManagerAttendanceParams(
+                            employeeId: widget.employeeId.toString(),
+                            date: date,
+                          ),
+                        ),
+                      );
+                    }
+                  },
                 ),
               ),
             ),
-            cellBuilder:
-                (date, events, isToday, isInMonth, hideDaysNotInMonth) {
-                  if (!isInMonth) return const Center();
-
-                  if (state is ManagerAttendanceStateLoading) {
-                    return DayIndicator(day: date.day.toString());
-                  }
-
-                  final dateKey = _dateFormat.format(date);
-                  final dayEntry = attendanceMap[dateKey];
-
-                  return ManagerDayWidget(
-                    key: ValueKey(dateKey),
-                    date: date,
-                    dayData: dayEntry?.data,
-                    isToday: isToday,
-                    formattedAttendanceTime: dayEntry?.formattedAttendanceTime,
-                    formattedDepartureTime: dayEntry?.formattedDepartureTime,
-                  );
-                },
-            onPageChange: (date, pageIndex) {
-              _currentMonth = date;
-              if (widget.employeeId != null) {
-                context.read<ManagerAttendanceBloc>().add(
-                  LoadManagerAttendanceEvent(
-                    ManagerAttendanceParams(
-                      employeeId: widget.employeeId.toString(),
-                      date: date,
-                    ),
-                  ),
-                );
-              }
-            },
-          ),
+          ],
         );
       },
     );
   }
+}
+
+class _ManagerAttendanceSummaryBar extends StatelessWidget {
+  final int totalDays;
+  final int completedDays;
+
+  const _ManagerAttendanceSummaryBar({
+    required this.totalDays,
+    required this.completedDays,
+  });
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+    decoration: BoxDecoration(
+      color: context.colors.surface,
+      border: Border(bottom: BorderSide(color: context.colors.border)),
+    ),
+    child: Row(
+      children: [
+        Text(
+          '$totalDays',
+          style: context.typography.numeric.copyWith(
+            color: context.colors.primary,
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        6.pw,
+        Text(
+          'أيام الحضور',
+          style: context.typography.labelSmall.copyWith(
+            color: context.colors.textSecondary,
+          ),
+        ),
+        16.pw,
+        Container(width: 1, height: 24, color: context.colors.divider),
+        16.pw,
+        Text(
+          '$completedDays',
+          style: context.typography.numeric.copyWith(
+            color: context.colors.success,
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        6.pw,
+        Text(
+          'ورديات مكتملة',
+          style: context.typography.labelSmall.copyWith(
+            color: context.colors.textSecondary,
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 class _ManagerDayEntry {

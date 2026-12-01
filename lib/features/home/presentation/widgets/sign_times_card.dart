@@ -18,18 +18,16 @@ class SignTimesCard extends StatelessWidget {
         depTimeStr != '00:00:00';
 
     return Wrap(
-      spacing: 10,
+      spacing: 8,
       runSpacing: 8,
       alignment: WrapAlignment.end,
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           decoration: BoxDecoration(
             color: context.colors.surfaceContainer,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: context.colors.primary.withValues(alpha: 0.35),
-            ),
+            borderRadius: context.radius.smBorder,
+            border: Border.all(color: context.colors.border),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -41,21 +39,21 @@ class SignTimesCard extends StatelessWidget {
               ),
               8.pw,
               Text(
-                'الحضور : ',
+                'الحضور: ',
                 style: context.typography.labelMedium.copyWith(
-                  color: context.colors.primary,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 13.5,
+                  color: context.colors.textSecondary,
+                  fontWeight: FontWeight.w500,
+                  fontSize: 13,
                 ),
               ),
               Text(
                 todayRecord.getAdjustedAttendanceTime(pattern: 'hh:mm:ss a') ??
                     '',
                 textDirection: TextDirection.ltr,
-                style: context.typography.labelMedium.copyWith(
+                style: context.typography.numeric.copyWith(
                   color: context.colors.primary,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 13.5,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 13,
                 ),
               ),
             ],
@@ -63,13 +61,11 @@ class SignTimesCard extends StatelessWidget {
         ),
         if (isSignedOut)
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
               color: context.colors.surfaceContainer,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: context.colors.success.withValues(alpha: 0.35),
-              ),
+              borderRadius: context.radius.smBorder,
+              border: Border.all(color: context.colors.border),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -81,21 +77,21 @@ class SignTimesCard extends StatelessWidget {
                 ),
                 8.pw,
                 Text(
-                  'الإنصراف : ',
+                  'الإنصراف: ',
                   style: context.typography.labelMedium.copyWith(
-                    color: context.colors.success,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13.5,
+                    color: context.colors.textSecondary,
+                    fontWeight: FontWeight.w500,
+                    fontSize: 13,
                   ),
                 ),
                 Text(
                   todayRecord.getAdjustedDepartureTime(pattern: 'hh:mm:ss a') ??
                       '',
                   textDirection: TextDirection.ltr,
-                  style: context.typography.labelMedium.copyWith(
+                  style: context.typography.numeric.copyWith(
                     color: context.colors.success,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13.5,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 13,
                   ),
                 ),
               ],

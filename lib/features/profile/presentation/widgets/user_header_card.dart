@@ -35,13 +35,9 @@ class UserHeaderCard extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         child: Material(
           color: context.colors.surface,
-          elevation: 3,
-          shadowColor: Colors.black.withValues(alpha: 0.3),
           shape: RoundedRectangleBorder(
-            borderRadius: context.radius.mdBorder,
-            side: BorderSide(
-              color: context.colors.primary.withValues(alpha: 0.25),
-            ),
+            borderRadius: context.radius.lgBorder,
+            side: BorderSide(color: context.colors.border),
           ),
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -50,8 +46,8 @@ class UserHeaderCard extends StatelessWidget {
                 // Avatar
                 if (state is ProfileLoadingState)
                   Shimmer.fromColors(
-                    baseColor: Colors.blueGrey.shade700,
-                    highlightColor: context.colors.surface,
+                    baseColor: context.colors.shimmerBase,
+                    highlightColor: context.colors.shimmerHighlight,
                     child: Container(
                       width: 60,
                       height: 60,
@@ -71,10 +67,10 @@ class UserHeaderCard extends StatelessWidget {
                       height: 60,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: Colors.black.withValues(alpha: 0.25),
+                        color: context.colors.surfaceContainer,
                         border: Border.all(
-                          color: context.colors.primary,
-                          width: 2,
+                          color: context.colors.border,
+                          width: 1.5,
                         ),
                       ),
                       child: ClipOval(
@@ -82,17 +78,17 @@ class UserHeaderCard extends StatelessWidget {
                           imageUrl: imageUrl,
                           fit: BoxFit.contain,
                           placeholder: (context, url) => ColoredBox(
-                            color: Colors.grey.shade800,
-                            child: const Icon(
+                            color: context.colors.surfaceContainer,
+                            child: Icon(
                               Icons.person_2_outlined,
-                              color: Colors.white,
+                              color: context.colors.textSecondary,
                             ),
                           ),
                           errorWidget: (context, url, error) => ColoredBox(
-                            color: Colors.grey.shade800,
-                            child: const Icon(
+                            color: context.colors.surfaceContainer,
+                            child: Icon(
                               Icons.person_2_outlined,
-                              color: Colors.white,
+                              color: context.colors.textSecondary,
                             ),
                           ),
                         ),

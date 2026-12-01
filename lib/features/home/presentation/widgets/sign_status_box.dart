@@ -21,16 +21,16 @@ class SignStatusBox extends StatelessWidget {
   Widget build(BuildContext context) => Expanded(
     child: Container(
       decoration: BoxDecoration(
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(18),
-          bottomLeft: Radius.circular(18),
+        borderRadius: const BorderRadiusDirectional.only(
+          topEnd: Radius.circular(16),
+          bottomEnd: Radius.circular(16),
         ),
         color: context.colors.surface,
-        border: Border.all(color: context.colors.primary, width: 2),
+        border: Border.all(color: context.colors.border),
       ),
       clipBehavior: Clip.hardEdge,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -45,8 +45,8 @@ class SignStatusBox extends StatelessWidget {
                                     style: context.typography.titleMedium
                                         .copyWith(
                                           color: context.colors.success,
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 18.5,
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 18,
                                         ),
                                   )
                                 : Text(
@@ -55,17 +55,17 @@ class SignStatusBox extends StatelessWidget {
                                     style: context.typography.titleMedium
                                         .copyWith(
                                           color: context.colors.primary,
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 18.5,
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 18,
                                         ),
                                   ))
                           : Text(
                               'الحضور',
                               key: const ValueKey('attend'),
                               style: context.typography.titleMedium.copyWith(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 18.5,
+                                color: context.colors.textPrimary,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 18,
                               ),
                             ),
                     )
@@ -74,8 +74,8 @@ class SignStatusBox extends StatelessWidget {
                       highlightColor: context.colors.primary,
                       child: Text(
                         '--------',
-                        style: context.typography.titleMedium.copyWith(
-                          fontSize: 18.5,
+                        style: context.typography.numeric.copyWith(
+                          fontSize: 18,
                         ),
                       ),
                     ),

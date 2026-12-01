@@ -17,7 +17,7 @@ class AppSectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -25,8 +25,8 @@ class AppSectionHeader extends StatelessWidget {
           child: Row(
             children: [
               if (icon != null) ...[
-                Icon(icon, size: 22, color: context.colors.primary),
-                10.pw,
+                Icon(icon, size: 18, color: context.colors.textSecondary),
+                8.pw,
               ],
               Expanded(
                 child: Text(
@@ -34,9 +34,9 @@ class AppSectionHeader extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: context.typography.titleMedium.copyWith(
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                     color: context.colors.textPrimary,
-                    fontSize: 16.5,
+                    fontSize: 16,
                   ),
                 ),
               ),
@@ -56,8 +56,8 @@ class AppSectionHeader extends StatelessWidget {
               actionTitle!,
               style: context.typography.labelMedium.copyWith(
                 color: context.colors.primary,
-                fontWeight: FontWeight.bold,
-                fontSize: 13.5,
+                fontWeight: FontWeight.w500,
+                fontSize: 13,
               ),
             ),
           ),

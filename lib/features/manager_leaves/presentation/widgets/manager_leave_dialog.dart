@@ -49,19 +49,9 @@ class _ManagerLeaveDialogState extends State<ManagerLeaveDialog>
           maxHeight: MediaQuery.of(context).size.height * 0.85,
         ),
         decoration: BoxDecoration(
-          color: colors.background,
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(
-            color: colors.primary.withValues(alpha: 0.3),
-            width: 1.5,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.4),
-              blurRadius: 24,
-              offset: const Offset(0, 8),
-            ),
-          ],
+          color: colors.surface,
+          borderRadius: context.radius.lgBorder,
+          border: Border.all(color: colors.border),
         ),
         child: SingleChildScrollView(
           child: Column(
@@ -88,11 +78,11 @@ class _ManagerLeaveDialogState extends State<ManagerLeaveDialog>
                             size: 20,
                           ),
                         ),
-                        10.pw,
+                        12.pw,
                         Text(
                           'تفاصيل طلب الإجازة',
                           style: typography.titleMedium.copyWith(
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                             fontSize: 16,
                           ),
                         ),

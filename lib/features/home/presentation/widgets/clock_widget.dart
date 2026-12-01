@@ -34,17 +34,17 @@ class _ClockWidgetState extends State<ClockWidget> {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 8),
     child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: context.colors.surface,
-        borderRadius: BorderRadius.circular(16),
+        color: context.colors.surfaceContainer,
+        borderRadius: context.radius.smBorder,
         border: Border.all(color: context.colors.border),
       ),
       child: Text(
         DateFormat('hh:mm a').format(_currentTime),
-        style: context.typography.titleMedium.copyWith(
-          color: Colors.white,
-          fontWeight: FontWeight.bold,
+        style: context.typography.numeric.copyWith(
+          color: context.colors.textPrimary,
+          fontWeight: FontWeight.w600,
           fontSize: 16,
         ),
       ),

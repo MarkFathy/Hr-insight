@@ -41,19 +41,13 @@ class EmployeeAccountInfoStep extends StatelessWidget {
                         height: 104,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: theme.primaryColor.withValues(alpha: 0.06),
+                          color: theme.colorScheme.surfaceContainer,
                           border: Border.all(
-                            color: theme.primaryColor.withValues(alpha: 0.85),
-                            width: 2.5,
+                            color: profileImg != null
+                                ? theme.primaryColor
+                                : theme.colorScheme.outline,
+                            width: 1.5,
                           ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: theme.primaryColor.withValues(alpha: 0.15),
-                              blurRadius: 16,
-                              offset: const Offset(0, 6),
-                              spreadRadius: 1,
-                            ),
-                          ],
                         ),
                         child: ClipOval(
                           child: profileImg != null
@@ -78,23 +72,19 @@ class EmployeeAccountInfoStep extends StatelessWidget {
                         bottom: 2,
                         right: 2,
                         child: Container(
-                          padding: const EdgeInsets.all(7),
+                          padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
                             color: theme.primaryColor,
                             shape: BoxShape.circle,
-                            border: Border.all(color: Colors.white, width: 2.5),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.15),
-                                blurRadius: 6,
-                                offset: const Offset(0, 2),
-                              ),
-                            ],
+                            border: Border.all(
+                              color: theme.scaffoldBackgroundColor,
+                              width: 2,
+                            ),
                           ),
                           child: const Icon(
                             Icons.camera_alt_rounded,
                             size: 16,
-                            color: Colors.white,
+                            color: Color(0xFF0B0D14),
                           ),
                         ),
                       ),

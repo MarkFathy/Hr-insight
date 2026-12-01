@@ -70,8 +70,8 @@ class _AppTextFieldState extends State<AppTextField> {
           _obscureText
               ? Icons.visibility_outlined
               : Icons.visibility_off_outlined,
-          color: Colors.white70,
-          size: 20,
+          color: context.colors.textSecondary,
+          size: 18,
         ),
         onPressed: () {
           setState(() {
@@ -95,8 +95,8 @@ class _AppTextFieldState extends State<AppTextField> {
         maxLines: widget.isMultiLine ? 3 : 1,
         obscureText: widget.isPassword && _obscureText,
         style: context.typography.body.copyWith(
-          color: widget.textColor ?? Colors.white,
-          fontWeight: FontWeight.w600,
+          color: widget.textColor ?? context.colors.textPrimary,
+          fontWeight: FontWeight.w400,
         ),
         decoration: InputDecoration(
           labelText: widget.label.isNotEmpty ? widget.label : null,

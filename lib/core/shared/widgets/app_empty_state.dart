@@ -28,23 +28,21 @@ class AppEmptyState extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 72,
-            height: 72,
+            width: 64,
+            height: 64,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: context.colors.primary.withValues(alpha: 0.12),
-              border: Border.all(
-                color: context.colors.primary.withValues(alpha: 0.25),
-              ),
+              color: context.colors.surfaceContainer,
+              border: Border.all(color: context.colors.border),
             ),
-            child: Icon(icon, size: 34, color: context.colors.primary),
+            child: Icon(icon, size: 28, color: context.colors.textSecondary),
           ),
           16.ph,
           Text(
             title,
             textAlign: TextAlign.center,
             style: context.typography.titleMedium.copyWith(
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w600,
               color: context.colors.textPrimary,
             ),
           ),

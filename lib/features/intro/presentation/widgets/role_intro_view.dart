@@ -54,22 +54,20 @@ class _RoleIntroViewState extends State<RoleIntroView>
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerStart,
               child: AppBackButton(),
             ),
             16.ph,
             Center(
               child: Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
+                  horizontal: 12,
                   vertical: 6,
                 ),
                 decoration: BoxDecoration(
-                  color: context.colors.primary.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: context.colors.primary.withValues(alpha: 0.3),
-                  ),
+                  color: context.colors.surface,
+                  borderRadius: context.radius.smBorder,
+                  border: Border.all(color: context.colors.border),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -85,8 +83,8 @@ class _RoleIntroViewState extends State<RoleIntroView>
                     Text(
                       widget.isManager ? 'لوحة تحكم المسؤول' : 'بوابة الموظف',
                       style: context.typography.titleSmall.copyWith(
-                        color: context.colors.primary,
-                        fontWeight: FontWeight.bold,
+                        color: context.colors.textPrimary,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ],

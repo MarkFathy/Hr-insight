@@ -70,14 +70,14 @@ class _DepartmentsPageState extends State<DepartmentsPage>
               ),
               floatingActionButton: FloatingActionButton.extended(
                 backgroundColor: colors.primary,
-                foregroundColor: Colors.black,
-                elevation: 4,
+                foregroundColor: const Color(0xFF0B0D14),
+                elevation: 0,
                 icon: const Icon(Icons.add_business_rounded),
                 label: Text(
                   'إضافة قسم',
                   style: context.typography.labelLarge.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF0B0D14),
                   ),
                 ),
                 onPressed: () => _openDepartmentForm(context),

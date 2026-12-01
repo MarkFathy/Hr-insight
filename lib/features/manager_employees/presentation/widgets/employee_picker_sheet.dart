@@ -61,15 +61,9 @@ class _EmployeePickerSheetState extends State<EmployeePickerSheet>
       maxHeight: MediaQuery.of(context).size.height * 0.8,
     ),
     decoration: BoxDecoration(
-      color: context.colors.background,
-      borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-      boxShadow: [
-        BoxShadow(
-          color: Colors.black.withValues(alpha: 0.4),
-          blurRadius: 20,
-          offset: const Offset(0, -5),
-        ),
-      ],
+      color: context.colors.surface,
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+      border: Border(top: BorderSide(color: context.colors.border)),
     ),
     child: Column(
       mainAxisSize: MainAxisSize.min,

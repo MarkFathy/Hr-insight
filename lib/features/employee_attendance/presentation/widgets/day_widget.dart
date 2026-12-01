@@ -39,16 +39,20 @@ class DayWidget extends StatelessWidget {
       children: [
         Material(
           color: switch ((isToday, dayData)) {
-            (true, _) => context.colors.primary.withValues(alpha: 0.3),
+            (true, _) => context.colors.primary.withValues(alpha: 0.2),
             (_, AttendanceDataEntity(departureTime: null)) =>
-              context.colors.error,
+              context.colors.error.withValues(alpha: 0.2),
             _ => context.colors.surface,
           },
           child: Center(
             child: Text(
               date.day.toString(),
-              style: context.typography.labelLarge.copyWith(
-                color: isToday ? null : context.colors.primary,
+              style: context.typography.numeric.copyWith(
+                fontSize: 13,
+                fontWeight: isToday ? FontWeight.w600 : FontWeight.w400,
+                color: isToday
+                    ? context.colors.primary
+                    : context.colors.textPrimary,
               ),
             ),
           ),
@@ -57,7 +61,7 @@ class DayWidget extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               border: Border.symmetric(
-                vertical: BorderSide(color: context.colors.surface),
+                vertical: BorderSide(color: context.colors.border),
               ),
             ),
             child: dayData == null

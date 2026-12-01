@@ -47,16 +47,12 @@ class EmployeeCard extends StatelessWidget {
       },
       child: Material(
         color: context.colors.surface,
-        elevation: 2,
-        shadowColor: Colors.black.withValues(alpha: 0.3),
         shape: RoundedRectangleBorder(
-          side: BorderSide(
-            color: context.colors.primary.withValues(alpha: 0.25),
-          ),
+          side: BorderSide(color: context.colors.border),
           borderRadius: context.radius.mdBorder,
         ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+          padding: const EdgeInsets.all(12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -64,14 +60,12 @@ class EmployeeCard extends StatelessWidget {
               Row(
                 children: [
                   Container(
-                    width: 38,
-                    height: 38,
+                    width: 36,
+                    height: 36,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(
-                        color: context.colors.primary,
-                        width: 1.5,
-                      ),
+                      color: context.colors.surfaceContainer,
+                      border: Border.all(color: context.colors.border),
                     ),
                     child: ClipOval(
                       child: validImageUrl.isNotEmpty
@@ -80,19 +74,19 @@ class EmployeeCard extends StatelessWidget {
                               fit: BoxFit.cover,
                               placeholder: (_, _) => Icon(
                                 Icons.person,
-                                color: context.colors.primary,
-                                size: 22,
+                                color: context.colors.textSecondary,
+                                size: 20,
                               ),
                               errorWidget: (_, _, _) => Icon(
                                 Icons.person,
-                                color: context.colors.primary,
-                                size: 22,
+                                color: context.colors.textSecondary,
+                                size: 20,
                               ),
                             )
                           : Icon(
                               Icons.person,
-                              color: context.colors.primary,
-                              size: 22,
+                              color: context.colors.textSecondary,
+                              size: 20,
                             ),
                     ),
                   ),

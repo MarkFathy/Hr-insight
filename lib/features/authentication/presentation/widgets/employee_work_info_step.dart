@@ -19,16 +19,16 @@ class EmployeeWorkInfoStep extends StatelessWidget {
         builder: (context, changeState) => Column(
           children: [
             Container(
-              margin: const EdgeInsets.fromLTRB(1, 0, 0, 36),
+              margin: const EdgeInsets.fromLTRB(0, 0, 0, 24),
               child: Text(
                 'إنشاء حساب موظف',
                 style: context.typography.titleMedium.copyWith(
-                  color: context.colors.primary,
-                  fontWeight: FontWeight.w800,
+                  color: context.colors.textPrimary,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ),
-            10.ph,
+            8.ph,
             AnimatedSwitch(
               child: (bloc.info != null)
                   ? Material(
@@ -80,18 +80,13 @@ class EmployeeWorkInfoStep extends StatelessWidget {
                                         height: 50,
                                         decoration: BoxDecoration(
                                           shape: BoxShape.circle,
-                                          color: Colors.grey.shade700,
+                                          color: context.colors.surfaceContainer,
+                                          border: Border.all(
+                                            color: context.colors.border,
+                                          ),
                                           image: DecorationImage(
                                             image: imageProvider,
                                           ),
-                                          boxShadow: [
-                                            BoxShadow(
-                                              color: Colors.grey.shade700,
-                                              blurRadius: 7,
-                                              spreadRadius: 5,
-                                              blurStyle: BlurStyle.inner,
-                                            ),
-                                          ],
                                         ),
                                       ),
                                     ),

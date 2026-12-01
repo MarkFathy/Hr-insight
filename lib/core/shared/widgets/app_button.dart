@@ -40,26 +40,25 @@ class AppButton extends StatelessWidget {
             ? OutlinedButton(
                 onPressed: isLoading ? null : onTap,
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: context.colors.primary,
-                  side: BorderSide(color: context.colors.primary, width: 1.5),
+                  foregroundColor: context.colors.textPrimary,
+                  side: const BorderSide(color: Color(0x24EEF0F5)),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: context.radius.smBorder,
                   ),
                 ),
-                child: _buildChild(context, context.colors.primary),
+                child: _buildChild(context, context.colors.textPrimary),
               )
             : ElevatedButton(
                 onPressed: isLoading ? null : onTap,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: context.colors.primary,
-                  foregroundColor: Colors.black,
+                  foregroundColor: const Color(0xFF0B0D14),
                   elevation: 0,
-                  shadowColor: context.colors.primary.withValues(alpha: 0.4),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: context.radius.smBorder,
                   ),
                 ),
-                child: _buildChild(context, Colors.black),
+                child: _buildChild(context, const Color(0xFF0B0D14)),
               ),
       ),
     );
@@ -91,7 +90,7 @@ class AppButton extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: context.typography.labelLarge.copyWith(
                 color: textColor,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w600,
                 fontSize: 15,
               ),
             ),
@@ -106,7 +105,7 @@ class AppButton extends StatelessWidget {
       overflow: TextOverflow.ellipsis,
       style: context.typography.labelLarge.copyWith(
         color: textColor,
-        fontWeight: FontWeight.bold,
+        fontWeight: FontWeight.w600,
         fontSize: 15,
       ),
     );

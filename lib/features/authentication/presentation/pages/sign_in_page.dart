@@ -84,7 +84,7 @@ class _SignInPageState extends State<SignInPage>
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           const Align(
-                            alignment: Alignment.centerRight,
+                            alignment: AlignmentDirectional.centerStart,
                             child: AppBackButton(),
                           ),
                           12.ph,
@@ -92,15 +92,15 @@ class _SignInPageState extends State<SignInPage>
                           Text(
                             'تسجيل الدخول',
                             style: context.typography.h2.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
+                              color: context.colors.textPrimary,
                             ),
                           ),
-                          6.ph,
+                          4.ph,
                           Text(
                             isEmployee
-                                ? 'أهلاً بك مجدداً في بوابة الموظف'
-                                : 'أهلاً بك في لوحة تحكم المسؤول',
+                                ? 'بوابة الموظف لتسجيل الحضور والإجازات'
+                                : 'لوحة تحكم المسؤول لإدارة الفريق',
                             style: context.typography.bodySmall.copyWith(
                               color: context.colors.textSecondary,
                             ),

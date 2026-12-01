@@ -19,8 +19,8 @@ class EntranceFader extends StatefulWidget {
     required this.child,
     super.key,
     this.delay = const Duration(),
-    this.duration = const Duration(milliseconds: 400),
-    this.offset = const Offset(0.0, 32.0),
+    this.duration = const Duration(milliseconds: 300),
+    this.offset = const Offset(0.0, 8.0),
   });
 
   @override
@@ -38,14 +38,18 @@ class EntranceFaderState extends State<EntranceFader>
   void initState() {
     super.initState();
     _controller = AnimationController(vsync: this, duration: widget.duration);
+    final curved = CurvedAnimation(
+      parent: _controller!,
+      curve: const Cubic(0.22, 1.0, 0.36, 1.0),
+    );
     _dxAnimation = Tween<double>(
       begin: widget.offset.dx,
       end: 0.0,
-    ).animate(_controller!);
+    ).animate(curved);
     _dyAnimation = Tween<double>(
       begin: widget.offset.dy,
       end: 0.0,
-    ).animate(_controller!);
+    ).animate(curved);
 
     if (widget.delay == Duration.zero) {
       _controller!.forward();

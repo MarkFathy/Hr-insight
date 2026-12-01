@@ -24,6 +24,7 @@ class LeavesPage extends StatefulWidget {
 class _LeavesPageState extends State<LeavesPage>
     with AutoConnectivityRestoreMixin {
   late final LeavesBloc _bloc;
+  String? _selectedStatus;
 
   @override
   void initState() {
@@ -63,13 +64,14 @@ class _LeavesPageState extends State<LeavesPage>
             }
           },
           backgroundColor: screenCtx.colors.primary,
-          foregroundColor: Colors.black,
+          foregroundColor: const Color(0xFF0B0D14),
+          elevation: 0,
           icon: const Icon(Icons.add_rounded),
           label: Text(
             'طلب إجازة',
             style: screenCtx.typography.labelLarge.copyWith(
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
+              fontWeight: FontWeight.w600,
+              color: const Color(0xFF0B0D14),
             ),
           ),
         ),
@@ -143,13 +145,54 @@ class _LeavesPageState extends State<LeavesPage>
                   );
                 }
 
-                return ListView.builder(
-                  padding: const EdgeInsets.fromLTRB(0, 8, 0, 96),
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  itemCount: leavesList.length,
-                  itemBuilder: (context, index) => LeaveCard(
-                    leave: leavesList[leavesList.length - 1 - index],
-                  ),
+                final pendingCount = leavesList
+                    .where((l) => l.status == null || l.status == 'pending')
+                    .length;
+                final approvedCount = leavesList
+                    .where((l) => l.status == 'approved')
+                    .length;
+                final rejectedCount = leavesList
+                    .where((l) => l.status == 'rejected')
+                    .length;
+
+                final filteredList = switch (_selectedStatus) {
+                  'pending' =>
+                    leavesList
+                        .where((l) => l.status == null || l.status == 'pending')
+                        .toList(),
+                  final status? =>
+                    leavesList.where((l) => l.status == status).toList(),
+                  null => leavesList,
+                };
+
+                return Column(
+                  children: [
+                    _LeaveStatusFilterBar(
+                      selectedStatus: _selectedStatus,
+                      totalCount: leavesList.length,
+                      pendingCount: pendingCount,
+                      approvedCount: approvedCount,
+                      rejectedCount: rejectedCount,
+                      onSelect: (status) =>
+                          setState(() => _selectedStatus = status),
+                    ),
+                    Expanded(
+                      child: filteredList.isEmpty
+                          ? const AppEmptyState(
+                              icon: Icons.filter_list_off_rounded,
+                              title: 'لا توجد طلبات في هذه الحالة',
+                            )
+                          : ListView.builder(
+                              padding: const EdgeInsets.fromLTRB(0, 8, 0, 96),
+                              physics: const AlwaysScrollableScrollPhysics(),
+                              itemCount: filteredList.length,
+                              itemBuilder: (context, index) => LeaveCard(
+                                leave: filteredList[
+                                    filteredList.length - 1 - index],
+                              ),
+                            ),
+                    ),
+                  ],
                 );
               }
 
@@ -176,6 +219,124 @@ class _LeavesPageState extends State<LeavesPage>
             },
           ),
         ),
+      ),
+    ),
+  );
+}
+
+class _LeaveStatusFilterBar extends StatelessWidget {
+  final String? selectedStatus;
+  final int totalCount;
+  final int pendingCount;
+  final int approvedCount;
+  final int rejectedCount;
+  final ValueChanged<String?> onSelect;
+
+  const _LeaveStatusFilterBar({
+    required this.selectedStatus,
+    required this.totalCount,
+    required this.pendingCount,
+    required this.approvedCount,
+    required this.rejectedCount,
+    required this.onSelect,
+  });
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+    decoration: BoxDecoration(
+      color: context.colors.surface,
+      border: Border(bottom: BorderSide(color: context.colors.border)),
+    ),
+    child: SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          _FilterChipItem(
+            label: 'الكل',
+            count: totalCount,
+            isSelected: selectedStatus == null,
+            onTap: () => onSelect(null),
+          ),
+          8.pw,
+          _FilterChipItem(
+            label: 'قيد الانتظار',
+            count: pendingCount,
+            isSelected: selectedStatus == 'pending',
+            onTap: () => onSelect('pending'),
+          ),
+          8.pw,
+          _FilterChipItem(
+            label: 'مقبولة',
+            count: approvedCount,
+            isSelected: selectedStatus == 'approved',
+            onTap: () => onSelect('approved'),
+          ),
+          8.pw,
+          _FilterChipItem(
+            label: 'مرفوضة',
+            count: rejectedCount,
+            isSelected: selectedStatus == 'rejected',
+            onTap: () => onSelect('rejected'),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+class _FilterChipItem extends StatelessWidget {
+  final String label;
+  final int count;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  const _FilterChipItem({
+    required this.label,
+    required this.count,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) => InkWell(
+    onTap: onTap,
+    borderRadius: context.radius.smBorder,
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: isSelected
+            ? context.colors.primary
+            : context.colors.surfaceContainer,
+        borderRadius: context.radius.smBorder,
+        border: Border.all(
+          color: isSelected ? context.colors.primary : context.colors.border,
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            label,
+            style: context.typography.labelSmall.copyWith(
+              color: isSelected
+                  ? const Color(0xFF0B0D14)
+                  : context.colors.textPrimary,
+              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+            ),
+          ),
+          6.pw,
+          Text(
+            '$count',
+            style: context.typography.numeric.copyWith(
+              fontSize: 12,
+              color: isSelected
+                  ? const Color(0xFF0B0D14)
+                  : context.colors.textSecondary,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
       ),
     ),
   );

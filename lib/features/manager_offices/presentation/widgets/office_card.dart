@@ -18,14 +18,9 @@ class OfficeCard extends StatelessWidget {
   Widget build(BuildContext context) => Material(
     color: context.colors.surface,
     shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(16),
-      side: BorderSide(
-        color: context.colors.primary.withValues(alpha: 0.35),
-        width: 1.3,
-      ),
+      borderRadius: context.radius.lgBorder,
+      side: BorderSide(color: context.colors.border),
     ),
-    elevation: 4,
-    shadowColor: Colors.black.withValues(alpha: 0.25),
     clipBehavior: Clip.antiAlias,
     child: InkWell(
       onTap: () => unawaited(
@@ -39,7 +34,7 @@ class OfficeCard extends StatelessWidget {
         ),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(10),
+        padding: const EdgeInsets.all(12),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -49,16 +44,16 @@ class OfficeCard extends StatelessWidget {
               children: [
                 Icon(
                   Icons.location_city_rounded,
-                  color: context.colors.primary,
+                  color: context.colors.textSecondary,
                   size: 16,
                 ),
-                6.pw,
+                8.pw,
                 Flexible(
                   child: Text(
                     office.name ?? 'بدون اسم',
                     style: context.typography.titleSmall.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
+                      color: context.colors.textPrimary,
                       fontSize: 13,
                     ),
                     maxLines: 1,

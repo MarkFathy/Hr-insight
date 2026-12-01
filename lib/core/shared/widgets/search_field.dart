@@ -10,7 +10,7 @@ class SearchField extends StatefulWidget {
   const SearchField({
     required this.onChanged,
     super.key,
-    String hint = 'بحث...',
+    String hint = 'بحث',
     this.controller,
     this.onClear,
     String? hintText,
@@ -55,32 +55,32 @@ class _SearchFieldState extends State<SearchField> {
     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
     child: DecoratedBox(
       decoration: BoxDecoration(
-        color: context.colors.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+        color: context.colors.surfaceContainer,
+        borderRadius: context.radius.smBorder,
+        border: Border.all(color: context.colors.border),
       ),
       child: TextField(
         controller: _controller,
         onChanged: widget.onChanged,
-        style: context.typography.body.copyWith(color: Colors.white),
+        style: context.typography.body.copyWith(color: context.colors.textPrimary),
         decoration: InputDecoration(
           isDense: true,
           filled: false,
           hintText: widget.hint,
           hintStyle: context.typography.bodySmall.copyWith(
-            color: Colors.white.withValues(alpha: 0.45),
+            color: context.colors.textTertiary,
           ),
           prefixIcon: Icon(
             Icons.search_rounded,
-            color: context.colors.primary,
-            size: 22,
+            color: context.colors.textTertiary,
+            size: 18,
           ),
           suffixIcon: _hasText
               ? IconButton(
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.close_rounded,
                     size: 18,
-                    color: Colors.white70,
+                    color: context.colors.textSecondary,
                   ),
                   onPressed: () {
                     _controller.clear();

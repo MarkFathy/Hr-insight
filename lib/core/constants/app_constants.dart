@@ -6,21 +6,19 @@ class AppConstants {
 }
 
 class MyColors {
-  // Dark background surfaces
-  static const Color greyColor = Color(0xFF2A2A2A);
-  static const Color cardColor = Color(0xFF253347);
+  // Ink-tinted dark surfaces (unslop Ink ramp)
+  static const Color greyColor = Color(0xFF1A1E28);
+  static const Color cardColor = Color(0xFF11141C);
 
-  // Primary accents
-  static const Color primaryColor = Color(
-    0xFFFFC107,
-  ); // Vibrant Yellow for dark backgrounds
-  static const Color primaryLight = Color(0xFFFFD54F); // Light bright yellow
+  // Primary accent (brand amber)
+  static const Color primaryColor = Color(0xFFFFC107);
+  static const Color primaryLight = Color(0xFFFFD54F);
 
   // Secondary
   static const Color secondaryColor = Color(0xFF1E3F6B);
 
-  // Semantic colors
-  static const Color successColor = Color(0xFF2E7D32);
-  static const Color errorColor = Color(0xFFC62828);
-  static const Color warningColor = Color(0xFFE65100);
+  // Semantic colors (toned for dark ink surfaces)
+  static const Color successColor = Color(0xFF4CC38A);
+  static const Color errorColor = Color(0xFFE5484D);
+  static const Color warningColor = Color(0xFFF59E0B);
 }

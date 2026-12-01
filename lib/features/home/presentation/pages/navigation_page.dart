@@ -1,6 +1,7 @@
-import 'dart:ui';
+import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
 import 'package:hr_app/core/utils/connectivity_auto_restore_mixin.dart';
 import 'package:hr_app/features/home/presentation/pages/home_page.dart';
@@ -37,55 +38,84 @@ class _NavigationPageState extends State<NavigationPage>
         ),
         SafeArea(
           child: ResponsiveContainer(
-            maxWidth: 500,
+            maxWidth: 340,
             alignment: Alignment.bottomCenter,
-            padding: const EdgeInsets.fromLTRB(24, 0, 24, 18),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(24),
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 10,
-                  ),
-                  decoration: BoxDecoration(
-                    color: context.colors.surface.withValues(alpha: 0.88),
-                    borderRadius: BorderRadius.circular(24),
-                    border: Border.all(
-                      color: context.colors.primary.withValues(alpha: 0.2),
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.35),
-                        blurRadius: 20,
-                        offset: const Offset(0, 8),
-                      ),
-                    ],
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      _NavItem(
-                        icon: Icons.grid_view_rounded,
-                        selectedIcon: Icons.grid_view_rounded,
-                        label: 'الرئيسية',
-                        isSelected: _currentIndex == 0,
-                        onTap: () => setState(() => _currentIndex = 0),
-                      ),
-                      _NavItem(
-                        icon: Icons.person_outline_rounded,
-                        selectedIcon: Icons.person_rounded,
-                        label: 'الملف الشخصي',
-                        isSelected: _currentIndex == 1,
-                        onTap: () => setState(() => _currentIndex = 1),
-                      ),
-                    ],
-                  ),
-                ),
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+            child: _ModernBottomNavBar(
+              currentIndex: _currentIndex,
+              onSelect: (index) {
+                if (_currentIndex != index) {
+                  unawaited(HapticFeedback.selectionClick());
+                  setState(() => _currentIndex = index);
+                }
+              },
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+class _ModernBottomNavBar extends StatelessWidget {
+  final int currentIndex;
+  final ValueChanged<int> onSelect;
+
+  const _ModernBottomNavBar({
+    required this.currentIndex,
+    required this.onSelect,
+  });
+
+  @override
+  Widget build(BuildContext context) => Container(
+    height: 56,
+    padding: const EdgeInsets.all(4),
+    decoration: BoxDecoration(
+      color: context.colors.surface,
+      borderRadius: context.radius.lgBorder,
+      border: Border.all(color: context.colors.border),
+    ),
+    child: Stack(
+      children: [
+        AnimatedAlign(
+          duration: context.durations.normal,
+          curve: context.durations.easeOut,
+          alignment: currentIndex == 0
+              ? AlignmentDirectional.centerStart
+              : AlignmentDirectional.centerEnd,
+          child: FractionallySizedBox(
+            widthFactor: 0.5,
+            heightFactor: 1,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: context.colors.surfaceContainer,
+                borderRadius: context.radius.mdBorder,
+                border: Border.all(color: const Color(0x1EEEF0F5)),
               ),
             ),
           ),
+        ),
+        Row(
+          children: [
+            Expanded(
+              child: _NavItem(
+                icon: Icons.grid_view_rounded,
+                selectedIcon: Icons.grid_view_rounded,
+                label: 'الرئيسية',
+                isSelected: currentIndex == 0,
+                onTap: () => onSelect(0),
+              ),
+            ),
+            Expanded(
+              child: _NavItem(
+                icon: Icons.person_outline_rounded,
+                selectedIcon: Icons.person_rounded,
+                label: 'الملف الشخصي',
+                isSelected: currentIndex == 1,
+                onTap: () => onSelect(1),
+              ),
+            ),
+          ],
         ),
       ],
     ),
@@ -110,46 +140,44 @@ class _NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) => InkWell(
     onTap: onTap,
-    borderRadius: BorderRadius.circular(18),
-    child: AnimatedContainer(
-      duration: context.durations.normal,
-      curve: Curves.easeInOutCubic,
-      padding: EdgeInsets.symmetric(
-        horizontal: isSelected ? 22 : 16,
-        vertical: 11,
-      ),
-      decoration: BoxDecoration(
-        color: isSelected ? context.colors.primary : Colors.transparent,
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: isSelected
-            ? [
-                BoxShadow(
-                  color: context.colors.primary.withValues(alpha: 0.35),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ]
-            : null,
-      ),
+    borderRadius: context.radius.mdBorder,
+    child: SizedBox.expand(
       child: Row(
-        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
+          AnimatedContainer(
+            duration: context.durations.fast,
+            curve: context.durations.easeOut,
+            width: isSelected ? 6 : 0,
+            height: isSelected ? 6 : 0,
+            margin: EdgeInsetsDirectional.only(end: isSelected ? 6 : 0),
+            decoration: BoxDecoration(
+              color: context.colors.primary,
+              shape: BoxShape.circle,
+            ),
+          ),
           Icon(
             isSelected ? selectedIcon : icon,
-            color: isSelected ? Colors.black : context.colors.textSecondary,
-            size: 24,
+            color: isSelected
+                ? context.colors.primary
+                : context.colors.textSecondary,
+            size: 18,
           ),
-          if (isSelected) ...[
-            8.pw,
-            Text(
+          8.pw,
+          Flexible(
+            child: Text(
               label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: context.typography.labelMedium.copyWith(
-                color: Colors.black,
-                fontWeight: FontWeight.bold,
-                fontSize: 14,
+                color: isSelected
+                    ? context.colors.textPrimary
+                    : context.colors.textSecondary,
+                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                fontSize: 13,
               ),
             ),
-          ],
+          ),
         ],
       ),
     ),

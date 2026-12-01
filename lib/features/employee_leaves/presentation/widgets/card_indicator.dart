@@ -8,25 +8,18 @@ class ListIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final baseColor = colors.surfaceContainer;
-    final highlightColor = colors.primary.withValues(alpha: 0.18);
+    final baseColor = colors.shimmerBase;
+    final highlightColor = colors.shimmerHighlight;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: Container(
         decoration: BoxDecoration(
           color: colors.surface,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: colors.primary.withValues(alpha: 0.18)),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.25),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-          ],
+          borderRadius: context.radius.lgBorder,
+          border: Border.all(color: colors.border),
         ),
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(16),
         child: Shimmer.fromColors(
           baseColor: baseColor,
           highlightColor: highlightColor,

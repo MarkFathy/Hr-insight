@@ -17,21 +17,12 @@ class LeaveCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
     child: Container(
       decoration: BoxDecoration(
         color: context.colors.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: context.colors.primary.withValues(alpha: 0.18),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.25),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        borderRadius: context.radius.lgBorder,
+        border: Border.all(color: context.colors.border),
       ),
       clipBehavior: Clip.antiAlias,
       child: Material(
@@ -48,7 +39,7 @@ class LeaveCard extends StatelessWidget {
                   ),
                 ),
           child: Padding(
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -79,8 +70,8 @@ class LeaveCard extends StatelessWidget {
                               child: Text(
                                 employeeDataEntity!.name ?? '',
                                 style: context.typography.titleSmall.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.white,
+                                  fontWeight: FontWeight.w600,
+                                  color: context.colors.textPrimary,
                                   fontSize: 14,
                                 ),
                                 overflow: TextOverflow.ellipsis,

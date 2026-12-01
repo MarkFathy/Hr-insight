@@ -8,9 +8,8 @@ import 'package:hr_app/core/extensions/extensions.dart';
 import 'package:hr_app/core/utils/connectivity_auto_restore_mixin.dart';
 import 'package:hr_app/features/employee_attendance/presentation/bloc/attendance_bloc.dart';
 import 'package:hr_app/features/home/presentation/widgets/app_title.dart';
-import 'package:hr_app/features/home/presentation/widgets/employee_grid.dart';
+import 'package:hr_app/features/home/presentation/widgets/employee_dashboard_view.dart';
 import 'package:hr_app/features/home/presentation/widgets/manager_grid.dart';
-import 'package:hr_app/features/home/presentation/widgets/sign_widget.dart';
 
 class HomePage extends StatefulWidget {
   final bool isEmployee;
@@ -90,14 +89,10 @@ class _HomePageState extends State<HomePage> with AutoConnectivityRestoreMixin {
                         thickness: 1,
                       ),
                     ),
-                    if (!isEmployee) ...[14.ph, const ManagerGrid()],
-                    if (isEmployee) ...[
-                      20.ph,
-                      const SignWidget(),
-                      30.ph,
-                      const EmployeeGrid(),
-                    ],
-                    const SizedBox(height: 100),
+                    16.ph,
+                    if (!isEmployee) const ManagerGrid(),
+                    if (isEmployee) const EmployeeDashboardView(),
+                    const SizedBox(height: 96),
                   ],
                 ),
               ),

@@ -20,49 +20,33 @@ class EmployeeGrid extends StatelessWidget {
             context: context,
             builder: (context) => const LeaveForm(),
           ),
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: context.radius.lgBorder,
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
+            padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  context.colors.surface,
-                  context.colors.surfaceContainer,
-                ],
-                begin: Alignment.topRight,
-                end: Alignment.bottomLeft,
-              ),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: context.colors.primary.withValues(alpha: 0.25),
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.25),
-                  blurRadius: 14,
-                  offset: const Offset(0, 4),
-                ),
-              ],
+              color: context.colors.surface,
+              borderRadius: context.radius.lgBorder,
+              border: Border.all(color: context.colors.border),
             ),
             child: Row(
               children: [
                 Container(
-                  width: 56,
-                  height: 56,
+                  width: 48,
+                  height: 48,
                   decoration: BoxDecoration(
-                    color: context.colors.primary.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(16),
+                    color: context.colors.primary.withValues(alpha: 0.12),
+                    borderRadius: context.radius.smBorder,
                     border: Border.all(
-                      color: context.colors.primary.withValues(alpha: 0.3),
+                      color: context.colors.primary.withValues(alpha: 0.24),
                     ),
                   ),
                   child: Icon(
                     Icons.add_circle_outline_rounded,
                     color: context.colors.primary,
-                    size: 28,
+                    size: 24,
                   ),
                 ),
-                16.pw,
+                12.pw,
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -70,18 +54,18 @@ class EmployeeGrid extends StatelessWidget {
                       Text(
                         'تقديم طلب إجازة جديد',
                         style: context.typography.titleMedium.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                          fontSize: 16.5,
+                          fontWeight: FontWeight.w600,
+                          color: context.colors.textPrimary,
+                          fontSize: 15,
                         ),
                       ),
-                      6.ph,
+                      4.ph,
                       Text(
                         'إرسال طلب إجازة اعتيادية أو عارضة للإدارة',
                         style: context.typography.bodySmall.copyWith(
                           color: context.colors.textSecondary,
                           fontSize: 13,
-                          height: 1.35,
+                          height: 1.4,
                         ),
                       ),
                     ],
@@ -89,14 +73,14 @@ class EmployeeGrid extends StatelessWidget {
                 ),
                 Icon(
                   Icons.arrow_back_ios_new_rounded,
-                  color: context.colors.primary,
-                  size: 18,
+                  color: context.colors.textTertiary,
+                  size: 16,
                 ),
               ],
             ),
           ),
         ),
-        22.ph,
+        24.ph,
         // 2-Column Balanced Grid for Records
         Row(
           children: [

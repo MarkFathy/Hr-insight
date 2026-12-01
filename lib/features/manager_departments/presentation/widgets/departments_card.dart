@@ -23,54 +23,46 @@ class DepartmentCard extends StatelessWidget {
     final jobs = department.jobs ?? [];
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: Material(
-        color: theme.colorScheme.secondary,
+        color: context.colors.surface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(
-            color: theme.primaryColor.withValues(alpha: 0.25),
-            width: 1.2,
-          ),
+          borderRadius: context.radius.lgBorder,
+          side: BorderSide(color: context.colors.border),
         ),
-        elevation: 2,
-        shadowColor: Colors.black.withValues(alpha: 0.2),
         clipBehavior: Clip.antiAlias,
         child: Theme(
           data: theme.copyWith(
             dividerColor: Colors.transparent,
-            splashColor: theme.primaryColor.withValues(alpha: 0.1),
-            highlightColor: theme.primaryColor.withValues(alpha: 0.05),
+            splashColor: theme.primaryColor.withValues(alpha: 0.08),
+            highlightColor: theme.primaryColor.withValues(alpha: 0.04),
           ),
           child: ExpansionTile(
             key: ValueKey(department.id),
             tilePadding: const EdgeInsets.symmetric(
-              horizontal: 14,
+              horizontal: 16,
               vertical: 4,
             ),
             childrenPadding: const EdgeInsets.only(bottom: 12),
             leading: Container(
-              width: 42,
-              height: 42,
+              width: 40,
+              height: 40,
               decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: theme.primaryColor.withValues(alpha: 0.15),
-                border: Border.all(
-                  color: theme.primaryColor.withValues(alpha: 0.5),
-                  width: 1.5,
-                ),
+                borderRadius: context.radius.smBorder,
+                color: context.colors.surfaceContainer,
+                border: Border.all(color: context.colors.border),
               ),
               child: Icon(
                 Icons.corporate_fare_rounded,
-                color: theme.primaryColor,
-                size: 22,
+                color: context.colors.textSecondary,
+                size: 20,
               ),
             ),
             title: Text(
               department.name ?? 'بدون اسم',
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
+              style: context.typography.titleMedium.copyWith(
+                fontWeight: FontWeight.w600,
+                color: context.colors.textPrimary,
                 fontSize: 15,
               ),
             ),

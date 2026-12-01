@@ -61,7 +61,7 @@ class _EmployeesPageState extends State<EmployeesPage>
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
               child: SearchField(
                 controller: _searchController,
-                hintText: 'بحث باسم الموظف أو البريد...',
+                hintText: 'بحث بالاسم أو البريد',
                 onChanged: (value) {
                   _searchQuery.value = (value ?? '').trim().toLowerCase();
                 },

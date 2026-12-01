@@ -150,71 +150,212 @@ class _AttendanceCalendarState extends State<AttendanceCalendar>
           }
         }
 
-        return MonthView(
-          controller: _eventController,
-          monthViewStyle: MonthViewStyle(
-            showBorder: false,
-            minMonth: _minMonth,
-            maxMonth: _maxMonth,
-            initialMonth: _signatureMonth,
-            useAvailableVerticalSpace: true,
-            hideDaysNotInMonth: true,
-            pagePhysics: const NeverScrollableScrollPhysics(),
-            pageViewPhysics: const PageScrollPhysics(),
-            safeAreaOption: const SafeAreaOption(top: false),
-          ),
-          monthViewThemeSettings: MonthViewThemeSettings(
-            headerStyle: HeaderStyle(
-              leftIconConfig: IconDataConfig(color: context.colors.primary),
-              rightIconConfig: IconDataConfig(color: context.colors.primary),
-              decoration: BoxDecoration(color: context.colors.secondary),
-              headerTextStyle: context.typography.titleLarge.copyWith(
-                color: context.colors.primary,
-                fontWeight: FontWeight.bold,
-              ),
+        final monthPrefix = DateFormat('yyyy-MM').format(_signatureMonth);
+        var monthTotalDays = 0;
+        var monthCompletedDays = 0;
+        for (final entry in attendanceMap.entries) {
+          if (entry.key.startsWith(monthPrefix)) {
+            monthTotalDays++;
+            final dep = entry.value.formattedDepartureTime?.trim();
+            if (dep != null &&
+                dep.isNotEmpty &&
+                dep != 'null' &&
+                dep != '00:00:00') {
+              monthCompletedDays++;
+            }
+          }
+        }
+
+        return Column(
+          children: [
+            _AttendanceSummaryBar(
+              totalDays: monthTotalDays,
+              completedDays: monthCompletedDays,
             ),
-          ),
-          monthViewBuilders: MonthViewBuilders(
-            weekDayBuilder: (day) => Material(
-              color: context.colors.surface,
-              child: Center(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Text(
-                    _weekDays[day % _weekDays.length],
-                    style: context.typography.bodySmall,
+            Expanded(
+              child: MonthView(
+                controller: _eventController,
+                monthViewStyle: MonthViewStyle(
+                  showBorder: false,
+                  minMonth: _minMonth,
+                  maxMonth: _maxMonth,
+                  initialMonth: _signatureMonth,
+                  useAvailableVerticalSpace: true,
+                  hideDaysNotInMonth: true,
+                  pagePhysics: const NeverScrollableScrollPhysics(),
+                  pageViewPhysics: const PageScrollPhysics(),
+                  safeAreaOption: const SafeAreaOption(top: false),
+                ),
+                monthViewThemeSettings: MonthViewThemeSettings(
+                  headerStyle: HeaderStyle(
+                    leftIconConfig: IconDataConfig(
+                      color: context.colors.textSecondary,
+                      size: 20,
+                    ),
+                    rightIconConfig: IconDataConfig(
+                      color: context.colors.textSecondary,
+                      size: 20,
+                    ),
+                    decoration: BoxDecoration(
+                      color: context.colors.surface,
+                      border: Border(
+                        bottom: BorderSide(color: context.colors.border),
+                      ),
+                    ),
+                    headerTextStyle: context.typography.titleMedium.copyWith(
+                      color: context.colors.textPrimary,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
+                ),
+                monthViewBuilders: MonthViewBuilders(
+                  weekDayBuilder: (day) => Material(
+                    color: context.colors.surfaceContainer,
+                    child: Center(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 8),
+                        child: Text(
+                          _weekDays[day % _weekDays.length],
+                          style: context.typography.labelSmall.copyWith(
+                            color: context.colors.textSecondary,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  cellBuilder:
+                      (date, events, isToday, isInMonth, hideDaysNotInMonth) {
+                        if (!isInMonth) return const SizedBox.shrink();
+
+                        if (state is AttendanceLoadingState) {
+                          return DayIndicator(day: date.day.toString());
+                        }
+
+                        final dateKey = _dayDateFormat.format(date);
+                        final dayEntry = attendanceMap[dateKey];
+
+                        return DayWidget(
+                          date: date,
+                          dayData: dayEntry?.data,
+                          formattedAttendanceTime:
+                              dayEntry?.formattedAttendanceTime,
+                          formattedDepartureTime:
+                              dayEntry?.formattedDepartureTime,
+                        );
+                      },
+                  onPageChange: (date, pageIndex) {
+                    setState(() => _signatureMonth = date);
+                  },
+                  onCellTap: (events, date) {},
+                  onEventTap: (event, date) {},
+                  onDateLongPress: (date) {},
                 ),
               ),
             ),
-            cellBuilder:
-                (date, events, isToday, isInMonth, hideDaysNotInMonth) {
-                  if (!isInMonth) return const SizedBox.shrink();
-
-                  if (state is AttendanceLoadingState) {
-                    return DayIndicator(day: date.day.toString());
-                  }
-
-                  final dateKey = _dayDateFormat.format(date);
-                  final dayEntry = attendanceMap[dateKey];
-
-                  return DayWidget(
-                    date: date,
-                    dayData: dayEntry?.data,
-                    formattedAttendanceTime: dayEntry?.formattedAttendanceTime,
-                    formattedDepartureTime: dayEntry?.formattedDepartureTime,
-                  );
-                },
-            onPageChange: (date, pageIndex) {
-              _signatureMonth = date;
-            },
-            onCellTap: (events, date) {},
-            onEventTap: (event, date) {},
-            onDateLongPress: (date) {},
-          ),
+          ],
         );
       },
     ),
+  );
+}
+
+class _AttendanceSummaryBar extends StatelessWidget {
+  final int totalDays;
+  final int completedDays;
+
+  const _AttendanceSummaryBar({
+    required this.totalDays,
+    required this.completedDays,
+  });
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+    decoration: BoxDecoration(
+      color: context.colors.surface,
+      border: Border(bottom: BorderSide(color: context.colors.border)),
+    ),
+    child: Row(
+      children: [
+        _SummaryMetric(
+          label: 'أيام الحضور',
+          value: '$totalDays',
+          color: context.colors.primary,
+        ),
+        16.pw,
+        Container(width: 1, height: 24, color: context.colors.divider),
+        16.pw,
+        _SummaryMetric(
+          label: 'ورديات مكتملة',
+          value: '$completedDays',
+          color: context.colors.success,
+        ),
+        const Spacer(),
+        _LegendDot(label: 'اليوم', color: context.colors.primary),
+        12.pw,
+        _LegendDot(label: 'ناقص', color: context.colors.error),
+      ],
+    ),
+  );
+}
+
+class _SummaryMetric extends StatelessWidget {
+  final String label;
+  final String value;
+  final Color color;
+
+  const _SummaryMetric({
+    required this.label,
+    required this.value,
+    required this.color,
+  });
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Text(
+        value,
+        style: context.typography.numeric.copyWith(
+          color: color,
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      6.pw,
+      Text(
+        label,
+        style: context.typography.labelSmall.copyWith(
+          color: context.colors.textSecondary,
+        ),
+      ),
+    ],
+  );
+}
+
+class _LegendDot extends StatelessWidget {
+  final String label;
+  final Color color;
+
+  const _LegendDot({required this.label, required this.color});
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Container(
+        width: 6,
+        height: 6,
+        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+      ),
+      4.pw,
+      Text(
+        label,
+        style: context.typography.labelSmall.copyWith(
+          color: context.colors.textTertiary,
+        ),
+      ),
+    ],
   );
 }
 

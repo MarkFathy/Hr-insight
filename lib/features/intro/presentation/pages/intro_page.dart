@@ -91,15 +91,17 @@ class IntroSlideWidget extends StatelessWidget {
           title,
           textAlign: TextAlign.center,
           style: context.typography.h2.copyWith(
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
+            fontWeight: FontWeight.w600,
+            color: context.colors.textPrimary,
           ),
         ),
         12.ph,
         Text(
           sub,
           textAlign: TextAlign.center,
-          style: context.typography.body.copyWith(color: Colors.white70),
+          style: context.typography.body.copyWith(
+            color: context.colors.textSecondary,
+          ),
         ),
         const Spacer(),
         if (firstPage)
@@ -114,7 +116,7 @@ class IntroSlideWidget extends StatelessWidget {
                   'اسحب للأعلى',
                   style: context.typography.titleMedium.copyWith(
                     color: context.colors.primary,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ],

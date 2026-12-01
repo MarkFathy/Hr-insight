@@ -19,20 +19,20 @@ class AppBackButton extends StatelessWidget {
         height: 40,
         decoration: BoxDecoration(
           color: context.colors.surface,
-          borderRadius: context.radius.mdBorder,
-          border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+          borderRadius: context.radius.smBorder,
+          border: Border.all(color: context.colors.border),
         ),
         child: Material(
           color: Colors.transparent,
           child: InkWell(
-            borderRadius: context.radius.mdBorder,
+            borderRadius: context.radius.smBorder,
             onTap: onPressed ?? () => NavigationHelper.pop(context),
             child: Center(
               child: Icon(
                 isRtl
                     ? Icons.arrow_forward_ios_rounded
                     : Icons.arrow_back_ios_new_rounded,
-                color: context.colors.primary,
+                color: context.colors.textPrimary,
                 size: 16,
               ),
             ),

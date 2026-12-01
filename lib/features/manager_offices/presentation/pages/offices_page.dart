@@ -56,14 +56,14 @@ class _OfficesPageState extends State<OfficesPage>
         ),
         floatingActionButton: FloatingActionButton.extended(
           backgroundColor: screenCtx.colors.primary,
-          foregroundColor: Colors.black,
-          elevation: 4,
+          foregroundColor: const Color(0xFF0B0D14),
+          elevation: 0,
           icon: const Icon(Icons.add_location_alt_rounded),
           label: Text(
             'إضافة مكتب',
             style: screenCtx.typography.labelLarge.copyWith(
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
+              fontWeight: FontWeight.w600,
+              color: const Color(0xFF0B0D14),
             ),
           ),
           onPressed: () => _openOfficeForm(screenCtx),
@@ -89,8 +89,8 @@ class _OfficesPageState extends State<OfficesPage>
                         const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,
                           childAspectRatio: 0.85,
-                          mainAxisSpacing: 14,
-                          crossAxisSpacing: 14,
+                          mainAxisSpacing: 12,
+                          crossAxisSpacing: 12,
                         ),
                     itemCount: 6,
                     itemBuilder: (context, index) => const OfficesIndicator(),
@@ -125,8 +125,8 @@ class _OfficesPageState extends State<OfficesPage>
                         const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,
                           childAspectRatio: 0.85,
-                          mainAxisSpacing: 14,
-                          crossAxisSpacing: 14,
+                          mainAxisSpacing: 12,
+                          crossAxisSpacing: 12,
                         ),
                     itemCount: officeList.length,
                     itemBuilder: (context, index) =>

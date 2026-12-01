@@ -17,19 +17,15 @@ class UserDetailsCard extends StatelessWidget {
         curr is ProfileLoadedState ||
         curr is ProfileErrorState,
     builder: (context, state) => Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: Material(
         color: context.colors.surface,
-        elevation: 2,
-        shadowColor: Colors.black.withValues(alpha: 0.25),
         shape: RoundedRectangleBorder(
-          borderRadius: context.radius.mdBorder,
-          side: BorderSide(
-            color: context.colors.primary.withValues(alpha: 0.15),
-          ),
+          borderRadius: context.radius.lgBorder,
+          side: BorderSide(color: context.colors.border),
         ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: const EdgeInsets.all(16),
           child: isEmployee
               ? Column(
                   children: [
@@ -41,8 +37,8 @@ class UserDetailsCard extends StatelessWidget {
                           : '',
                     ),
                     Divider(
-                      height: 14,
-                      color: Colors.white.withValues(alpha: 0.08),
+                      height: 16,
+                      color: context.colors.divider,
                     ),
                     ProfileInfoItem(
                       title: 'القسم',
@@ -52,8 +48,8 @@ class UserDetailsCard extends StatelessWidget {
                           : '',
                     ),
                     Divider(
-                      height: 14,
-                      color: Colors.white.withValues(alpha: 0.08),
+                      height: 16,
+                      color: context.colors.divider,
                     ),
                     ProfileInfoItem(
                       title: 'المسمى الوظيفي',
@@ -63,8 +59,8 @@ class UserDetailsCard extends StatelessWidget {
                           : '',
                     ),
                     Divider(
-                      height: 14,
-                      color: Colors.white.withValues(alpha: 0.08),
+                      height: 16,
+                      color: context.colors.divider,
                     ),
                     ProfileInfoItem(
                       title: 'رقم الهاتف',

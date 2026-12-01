@@ -20,35 +20,23 @@ class AppColors {
   Color get card => MyColors.cardColor;
   Color get grey => MyColors.greyColor;
 
-  Color get textPrimary => _scheme.onSurface;
-  Color get textSecondary => _scheme.onSurface.withValues(alpha: 0.7);
-  Color get textTertiary => _scheme.onSurface.withValues(alpha: 0.5);
+  Color get textPrimary => const Color(0xFFEEF0F5);
+  Color get textSecondary => const Color(0xFFA3A9B8);
+  Color get textTertiary => const Color(0xFF7A8296);
 
-  Color get border => _scheme.outline;
-  Color get cardBorder => primary.withValues(alpha: 0.15);
+  Color get border => const Color(0x14EEF0F5);
+  Color get cardBorder => const Color(0x14EEF0F5);
   Color get surfaceContainerHigh => _scheme.surfaceContainerHigh;
-  Color get surfaceContainerLow => const Color(0xFF161F2B);
-  Color get divider => Colors.white.withValues(alpha: 0.08);
+  Color get surfaceContainerLow => const Color(0xFF07080D);
+  Color get divider => const Color(0x14EEF0F5);
 
   Color get success => MyColors.successColor;
   Color get error => MyColors.errorColor;
   Color get warning => MyColors.warningColor;
-  Color get info => const Color(0xFF0288D1);
+  Color get info => const Color(0xFF38BDF8);
 
-  Color get shimmerBase => const Color(0xFF1E293B);
-  Color get shimmerHighlight => const Color(0xFF334155);
-
-  LinearGradient get primaryGradient => LinearGradient(
-    colors: [primary, primaryLight],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  );
-
-  LinearGradient get cardGradient => LinearGradient(
-    colors: [surface, surfaceContainer],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  );
+  Color get shimmerBase => const Color(0xFF11141C);
+  Color get shimmerHighlight => const Color(0xFF1A1E28);
 }
 
 /// Standardized typography presets across the application.
@@ -60,22 +48,22 @@ class AppTypography {
 
   TextStyle get h1 =>
       _textTheme.headlineLarge ??
-      const TextStyle(fontSize: 26, fontWeight: FontWeight.bold);
+      const TextStyle(fontSize: 26, fontWeight: FontWeight.w600);
   TextStyle get h2 =>
       _textTheme.headlineMedium ??
-      const TextStyle(fontSize: 22, fontWeight: FontWeight.bold);
+      const TextStyle(fontSize: 22, fontWeight: FontWeight.w600);
   TextStyle get h3 =>
       _textTheme.headlineSmall ??
-      const TextStyle(fontSize: 20, fontWeight: FontWeight.bold);
+      const TextStyle(fontSize: 20, fontWeight: FontWeight.w500);
   TextStyle get titleLarge =>
       _textTheme.titleLarge ??
-      const TextStyle(fontSize: 18, fontWeight: FontWeight.bold);
+      const TextStyle(fontSize: 18, fontWeight: FontWeight.w600);
   TextStyle get titleMedium =>
       _textTheme.titleMedium ??
-      const TextStyle(fontSize: 16, fontWeight: FontWeight.w600);
+      const TextStyle(fontSize: 16, fontWeight: FontWeight.w500);
   TextStyle get titleSmall =>
       _textTheme.titleSmall ??
-      const TextStyle(fontSize: 14, fontWeight: FontWeight.w600);
+      const TextStyle(fontSize: 14, fontWeight: FontWeight.w500);
   TextStyle get body => _textTheme.bodyMedium ?? const TextStyle(fontSize: 15);
   TextStyle get bodyLarge =>
       _textTheme.bodyLarge ?? const TextStyle(fontSize: 17);
@@ -86,12 +74,15 @@ class AppTypography {
       const TextStyle(fontSize: 15, fontWeight: FontWeight.w500);
   TextStyle get labelMedium =>
       _textTheme.labelMedium ??
-      const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w500);
+      const TextStyle(fontSize: 13, fontWeight: FontWeight.w500);
   TextStyle get labelSmall =>
       _textTheme.labelSmall ??
-      const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w500);
+      const TextStyle(fontSize: 12, fontWeight: FontWeight.w400);
   TextStyle get caption =>
-      _textTheme.bodySmall ?? const TextStyle(fontSize: 12.5);
+      _textTheme.bodySmall ?? const TextStyle(fontSize: 13);
+  TextStyle get numeric => body.copyWith(
+    fontFeatures: const [FontFeature.tabularFigures()],
+  );
 }
 
 /// Standardized radius tokens across the application.
@@ -102,14 +93,14 @@ class AppRadius {
   Radius get sm => const Radius.circular(8);
   Radius get md => const Radius.circular(12);
   Radius get lg => const Radius.circular(16);
-  Radius get xl => const Radius.circular(24);
+  Radius get xl => const Radius.circular(20);
   Radius get full => const Radius.circular(999);
 
   BorderRadius get xsBorder => BorderRadius.circular(4);
   BorderRadius get smBorder => BorderRadius.circular(8);
   BorderRadius get mdBorder => BorderRadius.circular(12);
   BorderRadius get lgBorder => BorderRadius.circular(16);
-  BorderRadius get xlBorder => BorderRadius.circular(24);
+  BorderRadius get xlBorder => BorderRadius.circular(20);
   BorderRadius get fullBorder => BorderRadius.circular(999);
 }
 
@@ -118,8 +109,9 @@ class AppDurations {
   const AppDurations();
 
   Duration get fast => const Duration(milliseconds: 150);
-  Duration get normal => const Duration(milliseconds: 300);
-  Duration get slow => const Duration(milliseconds: 500);
+  Duration get normal => const Duration(milliseconds: 220);
+  Duration get slow => const Duration(milliseconds: 350);
+  Curve get easeOut => const Cubic(0.22, 1.0, 0.36, 1.0);
 }
 
 /// Standardized spacing tokens using native logical pixels.

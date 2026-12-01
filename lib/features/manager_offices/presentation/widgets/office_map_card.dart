@@ -27,22 +27,12 @@ class OfficeMapCard extends StatelessWidget {
       children: [
         if (lat != null && lng != null)
           Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(16),
             child: Container(
               height: size.height * 0.32,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: context.colors.primary.withValues(alpha: 0.3),
-                  width: 1.5,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.3),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
+                borderRadius: context.radius.lgBorder,
+                border: Border.all(color: context.colors.border),
               ),
               clipBehavior: Clip.antiAlias,
               child: MapViewScreen(
@@ -52,7 +42,7 @@ class OfficeMapCard extends StatelessWidget {
             ),
           ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Row(
             children: [
               Expanded(
@@ -63,13 +53,13 @@ class OfficeMapCard extends StatelessWidget {
                   color: context.colors.primary,
                 ),
               ),
-              10.pw,
+              12.pw,
               Expanded(
                 child: _OfficeInfoTile(
                   icon: Icons.people_alt_rounded,
                   title: 'الموظفين المعينين',
                   value: '$employeeCount موظف',
-                  color: Colors.cyanAccent,
+                  color: context.colors.info,
                 ),
               ),
             ],

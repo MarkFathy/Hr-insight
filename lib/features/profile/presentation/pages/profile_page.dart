@@ -6,6 +6,7 @@ import 'package:hr_app/app/di/service_locator.dart';
 import 'package:hr_app/core/constants/app_images.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
 import 'package:hr_app/core/shared/widgets/app_error_state.dart';
+import 'package:hr_app/core/shared/widgets/app_section_header.dart';
 import 'package:hr_app/core/shared/widgets/app_snack_bar.dart';
 import 'package:hr_app/core/utils/connectivity_auto_restore_mixin.dart';
 import 'package:hr_app/features/authentication/domain/entities/account_delete_params.dart';
@@ -96,7 +97,11 @@ class _ProfilePageState extends State<ProfilePage>
                       child: Column(
                         children: [
                           UserCard(isEmployee: isEmployee),
-                          10.ph,
+                          16.ph,
+                          const AppSectionHeader(
+                            title: 'إعدادات الحساب',
+                            icon: Icons.manage_accounts_outlined,
+                          ),
                           if (isEmployee)
                             MoreCard(
                               title: 'تغيير كلمة المرور',

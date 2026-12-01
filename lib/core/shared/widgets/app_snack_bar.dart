@@ -38,14 +38,14 @@ void showBar(
   scaffoldMessenger.showSnackBar(
     SnackBar(
       backgroundColor: bgColor,
-      elevation: 6,
+      elevation: 0,
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: context.radius.mdBorder,
         side: BorderSide(
           color: isError || isSuccess
-              ? Colors.white24
-              : context.colors.primary.withValues(alpha: 0.3),
+              ? Colors.white.withValues(alpha: 0.16)
+              : context.colors.border,
         ),
       ),
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),

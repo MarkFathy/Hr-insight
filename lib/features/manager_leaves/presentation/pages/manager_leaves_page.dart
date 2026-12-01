@@ -29,6 +29,7 @@ class ManagerLeavesPage extends StatefulWidget {
 class _ManagerLeavesPageState extends State<ManagerLeavesPage>
     with AutoConnectivityRestoreMixin {
   int? _selectedId;
+  String? _selectedStatus;
   late final ManagerLeavesBloc _leavesBloc;
   late final EmployeesBloc _employeesBloc;
 
@@ -88,7 +89,12 @@ class _ManagerLeavesPageState extends State<ManagerLeavesPage>
             );
             screenCtx.read<EmployeesBloc>().add(const GetEmployeesEvent());
           },
-          child: _LeavesListBody(selectedId: _selectedId),
+          child: _LeavesListBody(
+            selectedId: _selectedId,
+            selectedStatus: _selectedStatus,
+            onStatusSelected: (status) =>
+                setState(() => _selectedStatus = status),
+          ),
         ),
       ),
     ),
@@ -127,14 +133,15 @@ class _ManagerLeavesEmployeePicker extends StatelessWidget {
           return Container(
             height: 44,
             decoration: BoxDecoration(
-              color: colors.secondary.withValues(alpha: 0.5),
-              borderRadius: BorderRadius.circular(14),
+              color: colors.surfaceContainer,
+              borderRadius: context.radius.smBorder,
+              border: Border.all(color: colors.border),
             ),
             child: Center(
               child: Shimmer.fromColors(
-                baseColor: Colors.transparent,
-                highlightColor: colors.primary,
-                child: const Text('جاري تحميل الموظفين...'),
+                baseColor: colors.shimmerBase,
+                highlightColor: colors.shimmerHighlight,
+                child: const Text('جاري تحميل الموظفين'),
               ),
             ),
           );
@@ -217,8 +224,14 @@ class _ManagerLeavesEmployeePicker extends StatelessWidget {
 
 class _LeavesListBody extends StatelessWidget {
   final int? selectedId;
+  final String? selectedStatus;
+  final ValueChanged<String?> onStatusSelected;
 
-  const _LeavesListBody({required this.selectedId});
+  const _LeavesListBody({
+    required this.selectedId,
+    required this.selectedStatus,
+    required this.onStatusSelected,
+  });
 
   @override
   Widget build(BuildContext context) =>
@@ -294,13 +307,13 @@ class _LeavesListBody extends StatelessWidget {
                   }
                 }
               }
-              final filteredLeaves = selectedId != null
+              final employeeLeaves = selectedId != null
                   ? leavesData.leaves
                         .where((e) => e.employeeId == selectedId)
                         .toList()
                   : leavesData.leaves;
 
-              if (filteredLeaves.isEmpty) {
+              if (employeeLeaves.isEmpty) {
                 return LayoutBuilder(
                   builder: (context, constraints) => SingleChildScrollView(
                     physics: const AlwaysScrollableScrollPhysics(),
@@ -320,26 +333,184 @@ class _LeavesListBody extends StatelessWidget {
                 );
               }
 
-              return ListView.builder(
-                physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.symmetric(vertical: 10),
-                itemCount: filteredLeaves.length,
-                itemBuilder: (context, index) {
-                  final leave = filteredLeaves[index];
-                  final employee =
-                      empMap[leave.employeeId] ?? const EmployeeDataEntity();
+              final pendingCount = employeeLeaves
+                  .where((l) => l.status == null || l.status == 'pending')
+                  .length;
+              final approvedCount = employeeLeaves
+                  .where((l) => l.status == 'approved')
+                  .length;
+              final rejectedCount = employeeLeaves
+                  .where((l) => l.status == 'rejected')
+                  .length;
 
-                  return LeaveCard(
-                    key: ValueKey(leave.id),
-                    leave: leave,
-                    employeeDataEntity: employee,
-                  );
-                },
+              final filteredLeaves = switch (selectedStatus) {
+                'pending' =>
+                  employeeLeaves
+                      .where((l) => l.status == null || l.status == 'pending')
+                      .toList(),
+                final status? =>
+                  employeeLeaves.where((l) => l.status == status).toList(),
+                null => employeeLeaves,
+              };
+
+              return Column(
+                children: [
+                  _ManagerLeaveFilterBar(
+                    selectedStatus: selectedStatus,
+                    totalCount: employeeLeaves.length,
+                    pendingCount: pendingCount,
+                    approvedCount: approvedCount,
+                    rejectedCount: rejectedCount,
+                    onSelect: onStatusSelected,
+                  ),
+                  Expanded(
+                    child: filteredLeaves.isEmpty
+                        ? const AppEmptyState(
+                            icon: Icons.filter_list_off_rounded,
+                            title: 'لا توجد طلبات في هذه الحالة',
+                          )
+                        : ListView.builder(
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            padding: const EdgeInsets.symmetric(vertical: 8),
+                            itemCount: filteredLeaves.length,
+                            itemBuilder: (context, index) {
+                              final leave = filteredLeaves[index];
+                              final employee =
+                                  empMap[leave.employeeId] ??
+                                  const EmployeeDataEntity();
+
+                              return LeaveCard(
+                                key: ValueKey(leave.id),
+                                leave: leave,
+                                employeeDataEntity: employee,
+                              );
+                            },
+                          ),
+                  ),
+                ],
               );
             },
           );
         },
       );
+}
+
+class _ManagerLeaveFilterBar extends StatelessWidget {
+  final String? selectedStatus;
+  final int totalCount;
+  final int pendingCount;
+  final int approvedCount;
+  final int rejectedCount;
+  final ValueChanged<String?> onSelect;
+
+  const _ManagerLeaveFilterBar({
+    required this.selectedStatus,
+    required this.totalCount,
+    required this.pendingCount,
+    required this.approvedCount,
+    required this.rejectedCount,
+    required this.onSelect,
+  });
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+    decoration: BoxDecoration(
+      color: context.colors.surface,
+      border: Border(bottom: BorderSide(color: context.colors.border)),
+    ),
+    child: SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          _ManagerFilterChip(
+            label: 'الكل',
+            count: totalCount,
+            isSelected: selectedStatus == null,
+            onTap: () => onSelect(null),
+          ),
+          8.pw,
+          _ManagerFilterChip(
+            label: 'قيد الانتظار',
+            count: pendingCount,
+            isSelected: selectedStatus == 'pending',
+            onTap: () => onSelect('pending'),
+          ),
+          8.pw,
+          _ManagerFilterChip(
+            label: 'مقبولة',
+            count: approvedCount,
+            isSelected: selectedStatus == 'approved',
+            onTap: () => onSelect('approved'),
+          ),
+          8.pw,
+          _ManagerFilterChip(
+            label: 'مرفوضة',
+            count: rejectedCount,
+            isSelected: selectedStatus == 'rejected',
+            onTap: () => onSelect('rejected'),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+class _ManagerFilterChip extends StatelessWidget {
+  final String label;
+  final int count;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  const _ManagerFilterChip({
+    required this.label,
+    required this.count,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) => InkWell(
+    onTap: onTap,
+    borderRadius: context.radius.smBorder,
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: isSelected
+            ? context.colors.primary
+            : context.colors.surfaceContainer,
+        borderRadius: context.radius.smBorder,
+        border: Border.all(
+          color: isSelected ? context.colors.primary : context.colors.border,
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            label,
+            style: context.typography.labelSmall.copyWith(
+              color: isSelected
+                  ? const Color(0xFF0B0D14)
+                  : context.colors.textPrimary,
+              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+            ),
+          ),
+          6.pw,
+          Text(
+            '$count',
+            style: context.typography.numeric.copyWith(
+              fontSize: 12,
+              color: isSelected
+                  ? const Color(0xFF0B0D14)
+                  : context.colors.textSecondary,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 typedef ManagerLeavesScreen = ManagerLeavesPage;
