@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
+import 'package:hr_app/core/shared/widgets/app_dialog_shell.dart';
 
 /// Modal dialog that presents an interactive zoomable view of a user avatar or photo.
 class ProfileImageDialog extends StatelessWidget {
@@ -15,52 +16,40 @@ class ProfileImageDialog extends StatelessWidget {
       );
 
   @override
-  Widget build(BuildContext context) => Dialog(
-    insetPadding: const EdgeInsets.all(16),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Align(
-          alignment: Alignment.centerRight,
-          child: IconButton(
-            icon: const Icon(Icons.close_rounded, color: Colors.white),
-            onPressed: () => Navigator.of(context).pop(),
-          ),
+  Widget build(BuildContext context) => AppDialogShell(
+    title: 'الصورة الشخصية',
+    icon: Icons.person_outline_rounded,
+    contentPadding: const EdgeInsets.all(12),
+    child: ClipRRect(
+      borderRadius: context.radius.mdBorder,
+      child: Container(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * 0.65,
         ),
-        ClipRRect(
-          borderRadius: context.radius.mdBorder,
-          child: Container(
-            constraints: BoxConstraints(
-              maxHeight: MediaQuery.sizeOf(context).height * 0.7,
+        color: context.colors.background,
+        child: InteractiveViewer(
+          child: CachedNetworkImage(
+            imageUrl: imageUrl,
+            fit: BoxFit.contain,
+            placeholder: (context, url) => Center(
+              child: Padding(
+                padding: const EdgeInsets.all(32),
+                child: CircularProgressIndicator(color: context.colors.primary),
+              ),
             ),
-            color: context.colors.surface,
-            child: InteractiveViewer(
-              child: CachedNetworkImage(
-                imageUrl: imageUrl,
-                fit: BoxFit.contain,
-                placeholder: (context, url) => Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(32),
-                    child: CircularProgressIndicator(
-                      color: context.colors.primary,
-                    ),
-                  ),
-                ),
-                errorWidget: (context, url, error) => Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(32),
-                    child: Icon(
-                      Icons.error_outline,
-                      color: context.colors.error,
-                      size: 48,
-                    ),
-                  ),
+            errorWidget: (context, url, error) => Center(
+              child: Padding(
+                padding: const EdgeInsets.all(32),
+                child: Icon(
+                  Icons.error_outline,
+                  color: context.colors.error,
+                  size: 40,
                 ),
               ),
             ),
           ),
         ),
-      ],
+      ),
     ),
   );
 }

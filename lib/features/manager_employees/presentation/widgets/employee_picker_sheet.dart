@@ -72,10 +72,10 @@ class _EmployeePickerSheetState extends State<EmployeePickerSheet>
         Center(
           child: Container(
             margin: const EdgeInsets.only(top: 12, bottom: 8),
-            width: 40,
+            width: 36,
             height: 4,
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.25),
+              color: const Color(0x33EEF0F5),
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -83,30 +83,32 @@ class _EmployeePickerSheetState extends State<EmployeePickerSheet>
 
         // Header
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Row(
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(8),
+                    width: 36,
+                    height: 36,
                     decoration: BoxDecoration(
-                      color: context.colors.primary.withValues(alpha: 0.12),
+                      color: context.colors.surfaceContainer,
                       borderRadius: context.radius.smBorder,
+                      border: Border.all(color: context.colors.border),
                     ),
                     child: Icon(
                       Icons.people_alt_rounded,
                       color: context.colors.primary,
-                      size: 20,
+                      size: 18,
                     ),
                   ),
-                  10.pw,
+                  12.pw,
                   Text(
                     'اختر الموظف',
                     style: context.typography.titleMedium.copyWith(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: context.colors.textPrimary,
                     ),
                   ),
                 ],
@@ -117,20 +119,23 @@ class _EmployeePickerSheetState extends State<EmployeePickerSheet>
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
-                  color: context.colors.surface,
-                  borderRadius: BorderRadius.circular(20),
+                  color: context.colors.surfaceContainer,
+                  borderRadius: context.radius.smBorder,
+                  border: Border.all(color: context.colors.border),
                 ),
                 child: Text(
                   '${widget.employees.length} موظف',
-                  style: context.typography.labelSmall.copyWith(
-                    color: context.colors.primary,
-                    fontWeight: FontWeight.bold,
+                  style: context.typography.numeric.copyWith(
+                    fontSize: 12,
+                    color: context.colors.textSecondary,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
             ],
           ),
         ),
+        Divider(color: context.colors.divider, height: 1),
 
         // Search Field
         Padding(

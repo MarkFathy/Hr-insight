@@ -7,6 +7,7 @@ import 'package:hr_app/app/router/routing_page.dart';
 import 'package:hr_app/core/constants/app_images.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
 import 'package:hr_app/core/shared/widgets/app_button.dart';
+import 'package:hr_app/core/shared/widgets/app_dialog_shell.dart';
 import 'package:hr_app/core/shared/widgets/app_text_field.dart';
 import 'package:hr_app/core/utils/connectivity_auto_restore_mixin.dart';
 import 'package:hr_app/core/utils/navigation_helper.dart';
@@ -45,82 +46,42 @@ class _ResetPasswordDialogState extends State<ResetPasswordDialog>
   Widget build(BuildContext context) {
     final isEmployee = widget.isEmployee;
 
-    return Dialog(
-      backgroundColor: context.colors.surface,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(24),
-        side: BorderSide(color: context.colors.primary.withValues(alpha: 0.25)),
-      ),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
-        child: BlocProvider.value(
-          value: _bloc,
-          child: BlocListener<AuthBloc, AuthState>(
-            listener: (context, state) {
-              if (state is PasswordResettedState) {
-                NavigationHelper.nextScreenCloseOthersNamed(
-                  context,
-                  RoutingPage.routeName,
-                );
-              }
-            },
-            child: Builder(
-              builder: (context) {
-                final bloc = context.read<AuthBloc>();
+    return AppDialogShell(
+      title: 'إعادة تعيين كلمة المرور',
+      icon: Icons.lock_reset_rounded,
+      child: BlocProvider.value(
+        value: _bloc,
+        child: BlocListener<AuthBloc, AuthState>(
+          listener: (context, state) {
+            if (state is PasswordResettedState) {
+              NavigationHelper.nextScreenCloseOthersNamed(
+                context,
+                RoutingPage.routeName,
+              );
+            }
+          },
+          child: Builder(
+            builder: (context) {
+              final bloc = context.read<AuthBloc>();
 
-                return Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 16,
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Center(
+                    child: Container(
+                      width: 64,
+                      height: 64,
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: context.colors.surfaceContainer,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: context.colors.border),
+                      ),
+                      child: Image.asset(AppImages.reset, fit: BoxFit.contain),
+                    ),
                   ),
-                  child: SingleChildScrollView(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        // Top bar: title + close button
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              'إعادة تعيين كلمة المرور',
-                              style: context.typography.titleMedium.copyWith(
-                                fontWeight: FontWeight.bold,
-                                color: context.colors.primary,
-                              ),
-                            ),
-                            IconButton(
-                              icon: const Icon(
-                                Icons.close_rounded,
-                                color: Colors.white70,
-                              ),
-                              onPressed: () => NavigationHelper.pop(context),
-                            ),
-                          ],
-                        ),
-                        10.ph,
-                        Center(
-                          child: Container(
-                            width: 80,
-                            height: 80,
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: context.colors.surfaceContainer,
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: context.colors.primary.withValues(
-                                  alpha: 0.25,
-                                ),
-                              ),
-                            ),
-                            child: Image.asset(
-                              AppImages.reset,
-                              fit: BoxFit.contain,
-                            ),
-                          ),
-                        ),
-                        16.ph,
+                  16.ph,
                         BlocSelector<AuthBloc, AuthState, String?>(
                           selector: (state) =>
                               state is AuthFailureState ? state.error : null,
@@ -284,13 +245,9 @@ class _ResetPasswordDialogState extends State<ResetPasswordDialog>
                             return const SizedBox.shrink();
                           },
                         ),
-                        10.ph,
-                      ],
-                    ),
-                  ),
-                );
-              },
-            ),
+                ],
+              );
+            },
           ),
         ),
       ),

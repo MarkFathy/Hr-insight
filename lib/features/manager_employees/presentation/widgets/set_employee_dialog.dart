@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_app/app/di/service_locator.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
 import 'package:hr_app/core/shared/widgets/app_button.dart';
+import 'package:hr_app/core/shared/widgets/app_dialog_shell.dart';
 import 'package:hr_app/core/shared/widgets/app_snack_bar.dart';
 import 'package:hr_app/core/utils/connectivity_auto_restore_mixin.dart';
 import 'package:hr_app/features/authentication/domain/entities/employee_entity.dart';
@@ -93,81 +94,70 @@ class _SetEmployeeDialogState extends State<SetEmployeeDialog>
           Navigator.pop(context);
         }
       },
-      child: Dialog(
-        shape: RoundedRectangleBorder(borderRadius: context.radius.mdBorder),
-        backgroundColor: context.colors.surface,
-        child: Padding(
-          padding: EdgeInsets.all(context.spacing.md),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: AppDialogShell(
+        title: 'تعيين الموظف',
+        subtitle: widget.employee.name,
+        icon: Icons.badge_outlined,
+        footer: Builder(
+          builder: (btnContext) => Row(
             children: [
-              Text(
-                'تعيين الموظف',
-                style: context.typography.titleMedium.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: context.colors.primary,
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('إلغاء'),
                 ),
-                textAlign: TextAlign.center,
               ),
-              SizedBox(height: context.spacing.md),
-              SetEmployeeOfficePicker(
-                selectedOffice: _selectedOffice,
-                onOfficeChanged: (value) {
-                  setState(() {
-                    _selectedOffice = value;
-                    _error = null;
-                  });
-                },
-              ),
-              SizedBox(height: context.spacing.sm),
-              SetEmployeeDepartmentJobPicker(
-                selectedDepartment: _selectedDepartment,
-                selectedJob: _selectedJob,
-                onDepartmentChanged: (value) {
-                  setState(() {
-                    _selectedDepartment = value;
-                    _selectedJob = null;
-                  });
-                },
-                onJobChanged: (value) {
-                  setState(() {
-                    _selectedJob = value;
-                  });
-                },
-              ),
-              if (_error != null) ...[
-                SizedBox(height: context.spacing.xs),
-                Text(
-                  _error!,
-                  style: context.typography.bodySmall.copyWith(
-                    color: context.colors.error,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-              ],
-              SizedBox(height: context.spacing.md),
-              Builder(
-                builder: (btnContext) => Row(
-                  children: [
-                    Expanded(
-                      child: AppButton(
-                        title: 'حفظ',
-                        onTap: () => _handleSave(btnContext),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 18.0),
-                      child: TextButton(
-                        child: const Text('إلغاء'),
-                        onPressed: () => Navigator.pop(context),
-                      ),
-                    ),
-                  ],
+              12.pw,
+              Expanded(
+                child: AppButton(
+                  margin: EdgeInsets.zero,
+                  title: 'حفظ',
+                  onTap: () => _handleSave(btnContext),
                 ),
               ),
             ],
           ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SetEmployeeOfficePicker(
+              selectedOffice: _selectedOffice,
+              onOfficeChanged: (value) {
+                setState(() {
+                  _selectedOffice = value;
+                  _error = null;
+                });
+              },
+            ),
+            12.ph,
+            SetEmployeeDepartmentJobPicker(
+              selectedDepartment: _selectedDepartment,
+              selectedJob: _selectedJob,
+              onDepartmentChanged: (value) {
+                setState(() {
+                  _selectedDepartment = value;
+                  _selectedJob = null;
+                });
+              },
+              onJobChanged: (value) {
+                setState(() {
+                  _selectedJob = value;
+                });
+              },
+            ),
+            if (_error != null) ...[
+              8.ph,
+              Text(
+                _error!,
+                style: context.typography.bodySmall.copyWith(
+                  color: context.colors.error,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ],
         ),
       ),
     ),

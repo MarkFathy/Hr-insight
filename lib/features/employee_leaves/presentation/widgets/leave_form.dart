@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_app/app/di/service_locator.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
 import 'package:hr_app/core/shared/widgets/app_button.dart';
+import 'package:hr_app/core/shared/widgets/app_dialog_shell.dart';
 import 'package:hr_app/core/shared/widgets/app_snack_bar.dart';
 import 'package:hr_app/core/utils/connectivity_auto_restore_mixin.dart';
 import 'package:hr_app/core/utils/navigation_helper.dart';
@@ -56,67 +57,15 @@ class _LeaveFormState extends State<LeaveForm>
       builder: (context, state) {
         final bloc = context.read<LeavesBloc>();
 
-        return Dialog(
-          backgroundColor: context.colors.surface,
-          insetPadding: const EdgeInsets.symmetric(
-            horizontal: 20,
-            vertical: 24,
-          ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(22),
-            side: BorderSide(
-              color: context.colors.primary.withValues(alpha: 0.25),
-            ),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: SingleChildScrollView(
-              child: StatefulBuilder(
-                builder: (context, changeState) => Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    // Header
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.all(6),
-                              decoration: BoxDecoration(
-                                color: context.colors.primary.withValues(
-                                  alpha: 0.15,
-                                ),
-                                shape: BoxShape.circle,
-                              ),
-                              child: Icon(
-                                Icons.event_note_rounded,
-                                color: context.colors.primary,
-                                size: 20,
-                              ),
-                            ),
-                            8.pw,
-                            Text(
-                              'تقديم طلب إجازة',
-                              style: context.typography.titleMedium.copyWith(
-                                fontWeight: FontWeight.bold,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ],
-                        ),
-                        IconButton(
-                          icon: const Icon(
-                            Icons.close_rounded,
-                            color: Colors.white70,
-                          ),
-                          onPressed: () => NavigationHelper.pop(context),
-                        ),
-                      ],
-                    ),
-                    16.ph,
-                    // Start Date Tile
+        return AppDialogShell(
+          title: 'تقديم طلب إجازة',
+          icon: Icons.event_note_rounded,
+          child: StatefulBuilder(
+            builder: (context, changeState) => Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // Start Date Tile
                     _DatePickerTile(
                       label: 'تاريخ بداية الإجازة',
                       selectedDate: bloc.start,
@@ -247,8 +196,6 @@ class _LeaveFormState extends State<LeaveForm>
                     ),
                   ],
                 ),
-              ),
-            ),
           ),
         );
       },
@@ -270,16 +217,16 @@ class _DatePickerTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => InkWell(
     onTap: onTap,
-    borderRadius: BorderRadius.circular(14),
+    borderRadius: context.radius.smBorder,
     child: Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
         color: context.colors.surfaceContainer,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: context.radius.smBorder,
         border: Border.all(
           color: selectedDate != null
-              ? context.colors.primary.withValues(alpha: 0.4)
-              : Colors.white.withValues(alpha: 0.08),
+              ? context.colors.primary.withValues(alpha: 0.35)
+              : context.colors.border,
         ),
       ),
       child: Row(
@@ -292,9 +239,9 @@ class _DatePickerTile extends StatelessWidget {
                 color: selectedDate != null
                     ? context.colors.primary
                     : context.colors.textSecondary,
-                size: 18,
+                size: 16,
               ),
-              10.pw,
+              8.pw,
               Text(
                 label,
                 style: context.typography.bodySmall.copyWith(
@@ -307,11 +254,12 @@ class _DatePickerTile extends StatelessWidget {
             selectedDate != null
                 ? DateFormat.yMMMd('ar').format(selectedDate!)
                 : 'حدد التاريخ',
-            style: context.typography.bodySmall.copyWith(
+            style: context.typography.numeric.copyWith(
+              fontSize: 13,
               color: selectedDate != null
                   ? context.colors.primary
                   : context.colors.textSecondary,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w600,
             ),
           ),
         ],
