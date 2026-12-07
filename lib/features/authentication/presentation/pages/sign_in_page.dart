@@ -76,6 +76,8 @@ class _SignInPageState extends State<SignInPage>
                     key: bloc.formKey,
                     child: SingleChildScrollView(
                       physics: const BouncingScrollPhysics(),
+                      keyboardDismissBehavior:
+                          ScrollViewKeyboardDismissBehavior.onDrag,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 24,
                         vertical: 12,
@@ -83,38 +85,45 @@ class _SignInPageState extends State<SignInPage>
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          const Align(
-                            alignment: AlignmentDirectional.centerStart,
-                            child: AppBackButton(),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              const AppBackButton(),
+                              _SignInRoleBadge(isEmployee: isEmployee),
+                            ],
                           ),
-                          12.ph,
+                          20.ph,
                           // Header info
                           Text(
                             'تسجيل الدخول',
-                            style: context.typography.h2.copyWith(
-                              fontWeight: FontWeight.w600,
+                            style: context.typography.h1.copyWith(
+                              fontWeight: FontWeight.w700,
                               color: context.colors.textPrimary,
                             ),
                           ),
-                          4.ph,
+                          6.ph,
                           Text(
                             isEmployee
-                                ? 'بوابة الموظف لتسجيل الحضور والإجازات'
-                                : 'لوحة تحكم المسؤول لإدارة الفريق',
+                                ? 'أدخل بياناتك للوصول إلى بوابة الحضور والإجازات'
+                                : 'أدخل بياناتك للوصول إلى لوحة تحكم المسؤول',
                             style: context.typography.bodySmall.copyWith(
                               color: context.colors.textSecondary,
+                              height: 1.5,
                             ),
                           ),
-                          20.ph,
+                          16.ph,
                           // Hero Animation container
-                          Container(
-                            height: 170,
-                            alignment: Alignment.center,
-                            child: LottieBuilder.asset(
-                              isEmployee
-                                  ? AppImages.lemployee
-                                  : AppImages.lmanager,
-                              fit: BoxFit.contain,
+                          ExcludeSemantics(
+                            child: SizedBox(
+                              height: 140,
+                              child: Center(
+                                child: LottieBuilder.asset(
+                                  isEmployee
+                                      ? AppImages.lemployee
+                                      : AppImages.lmanager,
+                                  fit: BoxFit.contain,
+                                ),
+                              ),
                             ),
                           ),
                           16.ph,
@@ -131,7 +140,7 @@ class _SignInPageState extends State<SignInPage>
                                   padding: const EdgeInsets.all(16),
                                   decoration: BoxDecoration(
                                     color: context.colors.surface,
-                                    borderRadius: BorderRadius.circular(18),
+                                    borderRadius: context.radius.lgBorder,
                                     border: Border.all(
                                       color: context.colors.primary.withValues(
                                         alpha: 0.25,
@@ -139,9 +148,12 @@ class _SignInPageState extends State<SignInPage>
                                     ),
                                   ),
                                   child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
                                     children: [
                                       Text(
                                         'تم إرسال كود التحقق إلى:',
+                                        textAlign: TextAlign.center,
                                         style: context.typography.bodySmall
                                             .copyWith(
                                               color:
@@ -151,17 +163,23 @@ class _SignInPageState extends State<SignInPage>
                                       4.ph,
                                       Text(
                                         bloc.emailCtrl.text,
+                                        textAlign: TextAlign.center,
                                         style: context.typography.titleSmall
                                             .copyWith(
                                               color: context.colors.primary,
                                               fontWeight: FontWeight.bold,
                                             ),
                                       ),
-                                      14.ph,
+                                      16.ph,
                                       AppTextField(
                                         label: 'رمز التحقق (OTP)',
                                         controller: bloc.verificationCode,
                                         type: TextInputType.number,
+                                        autofillHints: const [
+                                          AutofillHints.oneTimeCode,
+                                        ],
+                                        textInputAction: TextInputAction.done,
+                                        padding: EdgeInsets.zero,
                                         prefixIcon: Icon(
                                           Icons.pin_rounded,
                                           color: context.colors.primary,
@@ -171,6 +189,7 @@ class _SignInPageState extends State<SignInPage>
                                       16.ph,
                                       AppButton(
                                         title: 'تأكيد الحساب',
+                                        margin: EdgeInsets.zero,
                                         onTap: () {
                                           bloc.add(
                                             VerifyEmailEvent(
@@ -188,175 +207,213 @@ class _SignInPageState extends State<SignInPage>
                                 );
                               }
 
-                              return Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  AppTextField(
-                                    label: 'البريد الإلكتروني',
-                                    controller: bloc.emailCtrl,
-                                    isEmail: true,
-                                    type: TextInputType.emailAddress,
-                                    prefixIcon: Icon(
-                                      Icons.email_outlined,
-                                      color: context.colors.primary,
-                                      size: 20,
-                                    ),
-                                  ),
-                                  8.ph,
-                                  AppTextField(
-                                    label: 'كلمة المرور',
-                                    controller: bloc.passwordCtrl,
-                                    isPassword: true,
-                                    prefixIcon: Icon(
-                                      Icons.lock_outline_rounded,
-                                      color: context.colors.primary,
-                                      size: 20,
-                                    ),
-                                  ),
-                                  8.ph,
-                                  Align(
-                                    alignment: Alignment.centerLeft,
-                                    child: TextButton(
-                                      onPressed: () => showDialog<void>(
-                                        context: context,
-                                        builder: (context) =>
-                                            ResetPasswordDialog(
-                                              isEmployee: isEmployee,
-                                            ),
-                                      ),
-                                      style: TextButton.styleFrom(
-                                        foregroundColor: context.colors.primary,
-                                        padding: EdgeInsets.zero,
-                                      ),
-                                      child: Text(
-                                        'نسيت كلمة المرور؟',
-                                        style: context.typography.bodySmall
-                                            .copyWith(
-                                              color: context.colors.primary,
-                                              fontWeight: FontWeight.w600,
-                                            ),
+                              void submitSignIn() {
+                                if (!bloc.formKey.currentState!.validate()) {
+                                  return;
+                                }
+                                FocusScope.of(context).unfocus();
+                                bloc.add(
+                                  isEmployee
+                                      ? EmployeeSignInEvent(
+                                          email: bloc.emailCtrl.text.trim(),
+                                          password: bloc.passwordCtrl.text,
+                                        )
+                                      : ManagerSignInEvent(
+                                          email: bloc.emailCtrl.text.trim(),
+                                          password: bloc.passwordCtrl.text,
+                                        ),
+                                );
+                              }
+
+                              return AutofillGroup(
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    AppTextField(
+                                      label: 'البريد الإلكتروني',
+                                      controller: bloc.emailCtrl,
+                                      isEmail: true,
+                                      type: TextInputType.emailAddress,
+                                      textInputAction: TextInputAction.next,
+                                      autofillHints: const [
+                                        AutofillHints.email,
+                                        AutofillHints.username,
+                                      ],
+                                      padding: EdgeInsets.zero,
+                                      prefixIcon: Icon(
+                                        Icons.email_outlined,
+                                        color: context.colors.primary,
+                                        size: 20,
                                       ),
                                     ),
-                                  ),
-                                  12.ph,
-                                  BlocSelector<AuthBloc, AuthState, bool>(
-                                    selector: (state) =>
-                                        state is AuthLoadingState,
-                                    builder: (context, isLoading) => AppButton(
-                                      title: 'تسجيل الدخول',
-                                      isLoading: isLoading,
-                                      onTap: () {
-                                        if (!bloc.formKey.currentState!
-                                            .validate()) {
-                                          return;
-                                        }
-                                        bloc.add(
-                                          isEmployee
-                                              ? EmployeeSignInEvent(
-                                                  email: bloc.emailCtrl.text
-                                                      .trim(),
-                                                  password:
-                                                      bloc.passwordCtrl.text,
-                                                )
-                                              : ManagerSignInEvent(
-                                                  email: bloc.emailCtrl.text
-                                                      .trim(),
-                                                  password:
-                                                      bloc.passwordCtrl.text,
-                                                ),
-                                        );
-                                      },
+                                    16.ph,
+                                    AppTextField(
+                                      label: 'كلمة المرور',
+                                      controller: bloc.passwordCtrl,
+                                      isPassword: true,
+                                      textInputAction: TextInputAction.done,
+                                      autofillHints: const [
+                                        AutofillHints.password,
+                                      ],
+                                      onFieldSubmitted: (_) => submitSignIn(),
+                                      padding: EdgeInsets.zero,
+                                      prefixIcon: Icon(
+                                        Icons.lock_outline_rounded,
+                                        color: context.colors.primary,
+                                        size: 20,
+                                      ),
                                     ),
-                                  ),
-                                  12.ph,
-                                  BlocSelector<AuthBloc, AuthState, String?>(
-                                    selector: (state) =>
-                                        state is AuthFailureState
-                                        ? state.error
-                                        : null,
-                                    builder: (context, error) {
-                                      if (error == null) {
-                                        return const SizedBox.shrink();
-                                      }
-                                      return Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 14,
-                                          vertical: 10,
-                                        ),
-                                        margin: const EdgeInsets.only(
-                                          bottom: 12,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: context.colors.error
-                                              .withValues(alpha: 0.15),
-                                          borderRadius: BorderRadius.circular(
-                                            12,
-                                          ),
-                                          border: Border.all(
-                                            color: context.colors.error
-                                                .withValues(alpha: 0.4),
-                                          ),
-                                        ),
-                                        child: Row(
-                                          children: [
-                                            Icon(
-                                              Icons.error_outline_rounded,
-                                              color: context.colors.error,
-                                              size: 20,
-                                            ),
-                                            10.pw,
-                                            Expanded(
-                                              child: Text(
-                                                error,
-                                                style: context
-                                                    .typography
-                                                    .bodySmall
-                                                    .copyWith(
-                                                      color:
-                                                          context.colors.error,
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                    ),
+                                    4.ph,
+                                    Align(
+                                      alignment: AlignmentDirectional.centerEnd,
+                                      child: TextButton(
+                                        onPressed: () => showDialog<void>(
+                                          context: context,
+                                          builder: (context) =>
+                                              ResetPasswordDialog(
+                                                isEmployee: isEmployee,
                                               ),
-                                            ),
-                                          ],
                                         ),
-                                      );
-                                    },
-                                  ),
-                                  20.ph,
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        'ليس لديك حساب؟ ',
-                                        style: context.typography.bodySmall
-                                            .copyWith(
-                                              color:
-                                                  context.colors.textSecondary,
-                                            ),
-                                      ),
-                                      InkWell(
-                                        onTap: () =>
-                                            NavigationHelper.nextScreenReplaceNamed(
-                                              context,
-                                              isEmployee
-                                                  ? EmployeeSignUpPage.routeName
-                                                  : ManagerSignUpPage.routeName,
-                                            ),
+                                        style: TextButton.styleFrom(
+                                          foregroundColor:
+                                              context.colors.primary,
+                                          minimumSize: const Size(48, 44),
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 8,
+                                            vertical: 8,
+                                          ),
+                                        ),
                                         child: Text(
-                                          'سجل الآن',
+                                          'نسيت كلمة المرور؟',
                                           style: context.typography.bodySmall
                                               .copyWith(
                                                 color: context.colors.primary,
-                                                fontWeight: FontWeight.bold,
+                                                fontWeight: FontWeight.w600,
                                               ),
                                         ),
                                       ),
-                                    ],
-                                  ),
-                                  24.ph,
-                                ],
+                                    ),
+                                    12.ph,
+                                    BlocSelector<AuthBloc, AuthState, String?>(
+                                      selector: (state) =>
+                                          state is AuthFailureState
+                                          ? state.error
+                                          : null,
+                                      builder: (context, error) {
+                                        if (error == null) {
+                                          return const SizedBox.shrink();
+                                        }
+                                        return Semantics(
+                                          liveRegion: true,
+                                          child: Container(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 14,
+                                              vertical: 12,
+                                            ),
+                                            margin: const EdgeInsets.only(
+                                              bottom: 16,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color: context.colors.error
+                                                  .withValues(alpha: 0.14),
+                                              borderRadius:
+                                                  context.radius.mdBorder,
+                                              border: Border.all(
+                                                color: context.colors.error
+                                                    .withValues(alpha: 0.4),
+                                              ),
+                                            ),
+                                            child: Row(
+                                              children: [
+                                                ExcludeSemantics(
+                                                  child: Icon(
+                                                    Icons.error_outline_rounded,
+                                                    color: context.colors.error,
+                                                    size: 20,
+                                                  ),
+                                                ),
+                                                10.pw,
+                                                Expanded(
+                                                  child: Text(
+                                                    error,
+                                                    style: context
+                                                        .typography
+                                                        .bodySmall
+                                                        .copyWith(
+                                                          color: context
+                                                              .colors
+                                                              .error,
+                                                          fontWeight:
+                                                              FontWeight.w600,
+                                                        ),
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                    BlocSelector<AuthBloc, AuthState, bool>(
+                                      selector: (state) =>
+                                          state is AuthLoadingState,
+                                      builder: (context, isLoading) =>
+                                          AppButton(
+                                            title: 'تسجيل الدخول',
+                                            margin: EdgeInsets.zero,
+                                            isLoading: isLoading,
+                                            onTap: submitSignIn,
+                                          ),
+                                    ),
+                                    20.ph,
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          'ليس لديك حساب؟',
+                                          style: context.typography.bodySmall
+                                              .copyWith(
+                                                color: context
+                                                    .colors
+                                                    .textSecondary,
+                                              ),
+                                        ),
+                                        4.pw,
+                                        TextButton(
+                                          onPressed: () =>
+                                              NavigationHelper.nextScreenReplaceNamed(
+                                                context,
+                                                isEmployee
+                                                    ? EmployeeSignUpPage
+                                                          .routeName
+                                                    : ManagerSignUpPage
+                                                          .routeName,
+                                              ),
+                                          style: TextButton.styleFrom(
+                                            foregroundColor:
+                                                context.colors.primary,
+                                            minimumSize: const Size(48, 44),
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 8,
+                                              vertical: 8,
+                                            ),
+                                          ),
+                                          child: Text(
+                                            'سجل الآن',
+                                            style: context.typography.bodySmall
+                                                .copyWith(
+                                                  color: context.colors.primary,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    16.ph,
+                                  ],
+                                ),
                               );
                             },
                           ),
@@ -368,6 +425,51 @@ class _SignInPageState extends State<SignInPage>
               );
             },
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SignInRoleBadge extends StatelessWidget {
+  final bool isEmployee;
+
+  const _SignInRoleBadge({required this.isEmployee});
+
+  @override
+  Widget build(BuildContext context) {
+    final label = isEmployee ? 'بوابة الموظف' : 'لوحة تحكم المسؤول';
+
+    return Semantics(
+      label: label,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: context.colors.surface,
+          borderRadius: context.radius.fullBorder,
+          border: Border.all(color: context.colors.border),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ExcludeSemantics(
+              child: Icon(
+                isEmployee
+                    ? Icons.badge_rounded
+                    : Icons.admin_panel_settings_rounded,
+                color: context.colors.primary,
+                size: 16,
+              ),
+            ),
+            8.pw,
+            Text(
+              label,
+              style: context.typography.labelMedium.copyWith(
+                color: context.colors.textPrimary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
         ),
       ),
     );

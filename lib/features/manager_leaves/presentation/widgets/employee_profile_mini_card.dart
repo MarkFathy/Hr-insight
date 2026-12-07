@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
+import 'package:hr_app/core/shared/widgets/app_loading.dart';
 import 'package:hr_app/features/authentication/domain/entities/employee_entity.dart';
 
 /// Compact employee identity badge showing avatar, name, department, and office.
@@ -41,16 +42,7 @@ class EmployeeProfileMiniCard extends StatelessWidget {
                       fit: BoxFit.cover,
                       placeholder: (context, url) => ColoredBox(
                         color: colors.secondary,
-                        child: Center(
-                          child: SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: colors.primary,
-                            ),
-                          ),
-                        ),
+                        child: const AppSpinner.centered(size: 18),
                       ),
                       errorWidget: (_, _, _) => Icon(
                         Icons.person_rounded,

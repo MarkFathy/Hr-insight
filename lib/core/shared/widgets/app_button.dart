@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
+import 'package:hr_app/core/shared/widgets/app_loading.dart';
 
 class AppButton extends StatelessWidget {
   final bool outlined;
@@ -66,14 +67,7 @@ class AppButton extends StatelessWidget {
 
   Widget _buildChild(BuildContext context, Color textColor) {
     if (isLoading) {
-      return SizedBox(
-        height: 22,
-        width: 22,
-        child: CircularProgressIndicator(
-          strokeWidth: 2.2,
-          valueColor: AlwaysStoppedAnimation<Color>(textColor),
-        ),
-      );
+      return AppSpinner(size: 22, strokeWidth: 2.2, color: textColor);
     }
 
     if (icon != null) {

@@ -141,45 +141,71 @@ class LeaveCard extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: context.colors.surfaceContainer,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.05),
-                    ),
+                    borderRadius: context.radius.mdBorder,
+                    border: Border.all(color: context.colors.border),
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Row(
                         children: [
-                          Icon(
-                            Icons.date_range_rounded,
-                            size: 16,
-                            color: context.colors.primary,
-                          ),
-                          8.pw,
-                          Text(
-                            'الفترة: ',
-                            style: context.typography.caption.copyWith(
-                              color: context.colors.textSecondary,
+                          ExcludeSemantics(
+                            child: Icon(
+                              Icons.date_range_rounded,
+                              size: 16,
+                              color: context.colors.primary,
                             ),
                           ),
-                          Text(
-                            '${leave.from != null ? _shortDateFormat.format(leave.from!) : ''} - ${leave.to != null ? _shortDateFormat.format(leave.to!) : ''}',
-                            style: context.typography.bodySmall.copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
+                          8.pw,
+                          Expanded(
+                            child: Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: 'الفترة: ',
+                                    style: context.typography.labelSmall
+                                        .copyWith(
+                                          color: context.colors.textSecondary,
+                                        ),
+                                  ),
+                                  TextSpan(
+                                    text:
+                                        '${leave.from != null ? _shortDateFormat.format(leave.from!) : ''} - ${leave.to != null ? _shortDateFormat.format(leave.to!) : ''}',
+                                    style: context.typography.bodySmall
+                                        .copyWith(
+                                          color: context.colors.textPrimary,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ],
                       ),
-                      if (leave.dayDate != null)
-                        Text(
-                          _fullDateFormat.format(leave.dayDate!),
-                          style: context.typography.caption.copyWith(
-                            color: context.colors.textSecondary,
-                            fontSize: 10,
-                          ),
+                      if (leave.dayDate != null) ...[
+                        6.ph,
+                        Row(
+                          children: [
+                            ExcludeSemantics(
+                              child: Icon(
+                                Icons.schedule_rounded,
+                                size: 14,
+                                color: context.colors.textSecondary,
+                              ),
+                            ),
+                            8.pw,
+                            Expanded(
+                              child: Text(
+                                'تاريخ الطلب: ${_fullDateFormat.format(leave.dayDate!)}',
+                                style: context.typography.labelSmall.copyWith(
+                                  color: context.colors.textSecondary,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
+                      ],
                     ],
                   ),
                 ),
@@ -210,19 +236,19 @@ class LeaveCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: context.radius.mdBorder,
         border: Border.all(color: color.withValues(alpha: 0.35)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 13, color: color),
+          ExcludeSemantics(child: Icon(icon, size: 13, color: color)),
           4.pw,
           Text(
             text,
             style: context.typography.labelSmall.copyWith(
               color: color,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w700,
               fontSize: 11,
             ),
           ),

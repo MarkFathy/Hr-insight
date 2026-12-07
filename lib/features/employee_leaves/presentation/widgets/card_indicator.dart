@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
-import 'package:shimmer/shimmer.dart';
+import 'package:hr_app/core/shared/widgets/app_loading.dart';
 
 class ListIndicator extends StatelessWidget {
   const ListIndicator({super.key});
@@ -8,8 +8,6 @@ class ListIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final baseColor = colors.shimmerBase;
-    final highlightColor = colors.shimmerHighlight;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -20,56 +18,37 @@ class ListIndicator extends StatelessWidget {
           border: Border.all(color: colors.border),
         ),
         padding: const EdgeInsets.all(16),
-        child: Shimmer.fromColors(
-          baseColor: baseColor,
-          highlightColor: highlightColor,
+        child: AppShimmer(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Header row: Icon + Title and Status chip
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Row(
                     children: [
-                      Container(
+                      AppSkeletonBox(
                         width: 28,
                         height: 28,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                       8.pw,
-                      Container(
-                        width: 85,
+                      AppSkeletonBox(
+                        width: 96,
                         height: 14,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(6),
-                        ),
+                        borderRadius: context.radius.xsBorder,
                       ),
                     ],
                   ),
-                  Container(
-                    width: 76,
+                  AppSkeletonBox(
+                    width: 82,
                     height: 24,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
+                    borderRadius: context.radius.mdBorder,
                   ),
                 ],
               ),
               12.ph,
-              // Duration strip
-              Container(
-                height: 38,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
+              AppSkeletonBox(height: 44, borderRadius: context.radius.mdBorder),
             ],
           ),
         ),

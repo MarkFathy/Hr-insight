@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
 import 'package:hr_app/core/shared/widgets/app_button.dart';
-import 'package:hr_app/core/shared/widgets/app_indicator.dart';
 import 'package:hr_app/core/shared/widgets/app_text_field.dart';
 import 'package:hr_app/features/authentication/domain/entities/verify_params.dart';
 import 'package:hr_app/features/authentication/presentation/bloc/auth_bloc.dart';
@@ -34,25 +33,24 @@ class EmployeeOtpVerificationView extends StatelessWidget {
         ),
         BlocSelector<AuthBloc, AuthState, bool>(
           selector: (state) => state is AuthLoadingState,
-          builder: (context, isLoading) => isLoading
-              ? const AppIndicator()
-              : AppButton(
-                  title: 'تأكيد',
-                  onTap: () {
-                    if (!bloc.formKey.currentState!.validate()) {
-                      return;
-                    }
-                    bloc.add(
-                      VerifyEmailEvent(
-                        VerifyParams(
-                          email: email,
-                          otp: bloc.verificationCode.text,
-                          isEmployee: true,
-                        ),
-                      ),
-                    );
-                  },
+          builder: (context, isLoading) => AppButton(
+            title: 'تأكيد',
+            isLoading: isLoading,
+            onTap: () {
+              if (!bloc.formKey.currentState!.validate()) {
+                return;
+              }
+              bloc.add(
+                VerifyEmailEvent(
+                  VerifyParams(
+                    email: email,
+                    otp: bloc.verificationCode.text,
+                    isEmployee: true,
+                  ),
                 ),
+              );
+            },
+          ),
         ),
       ],
     );

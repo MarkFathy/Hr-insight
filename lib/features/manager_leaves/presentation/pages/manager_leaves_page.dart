@@ -7,6 +7,7 @@ import 'package:hr_app/core/extensions/extensions.dart';
 import 'package:hr_app/core/shared/widgets/app_back_button.dart';
 import 'package:hr_app/core/shared/widgets/app_empty_state.dart';
 import 'package:hr_app/core/shared/widgets/app_error_state.dart';
+import 'package:hr_app/core/shared/widgets/app_loading.dart';
 import 'package:hr_app/core/utils/connectivity_auto_restore_mixin.dart';
 import 'package:hr_app/features/authentication/domain/entities/employee_entity.dart';
 import 'package:hr_app/features/employee_leaves/domain/entities/leaves_entity.dart';
@@ -16,7 +17,6 @@ import 'package:hr_app/features/manager_employees/domain/entities/employees_enti
 import 'package:hr_app/features/manager_employees/presentation/bloc/employees_bloc.dart';
 import 'package:hr_app/features/manager_employees/presentation/widgets/employee_picker_sheet.dart';
 import 'package:hr_app/features/manager_leaves/presentation/bloc/manager_leaves_bloc.dart';
-import 'package:shimmer/shimmer.dart';
 
 class ManagerLeavesPage extends StatefulWidget {
   static const routeName = '/manager-leaves';
@@ -130,21 +130,7 @@ class _ManagerLeavesEmployeePicker extends StatelessWidget {
       },
       builder: (context, data) {
         if (data.isLoading) {
-          return Container(
-            height: 44,
-            decoration: BoxDecoration(
-              color: colors.surfaceContainer,
-              borderRadius: context.radius.smBorder,
-              border: Border.all(color: colors.border),
-            ),
-            child: Center(
-              child: Shimmer.fromColors(
-                baseColor: colors.shimmerBase,
-                highlightColor: colors.shimmerHighlight,
-                child: const Text('جاري تحميل الموظفين'),
-              ),
-            ),
-          );
+          return const AppDropdownSkeleton();
         }
 
         final employeesList = data.employees;

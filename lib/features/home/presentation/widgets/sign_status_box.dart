@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
 import 'package:hr_app/core/shared/widgets/animated_switch.dart';
+import 'package:hr_app/core/shared/widgets/app_loading.dart';
 import 'package:hr_app/features/home/presentation/widgets/clock_widget.dart';
-import 'package:shimmer/shimmer.dart';
 
 /// Shows the current shift state ('الحضور', 'الإنصراف', 'تم التسجيل') alongside the real-time clock.
 class SignStatusBox extends StatelessWidget {
@@ -69,14 +69,11 @@ class SignStatusBox extends StatelessWidget {
                               ),
                             ),
                     )
-                  : Shimmer.fromColors(
-                      baseColor: Colors.transparent,
-                      highlightColor: context.colors.primary,
-                      child: Text(
-                        '--------',
-                        style: context.typography.numeric.copyWith(
-                          fontSize: 18,
-                        ),
+                  : AppShimmer(
+                      child: AppSkeletonBox(
+                        width: 72,
+                        height: 20,
+                        borderRadius: context.radius.xsBorder,
                       ),
                     ),
             ),

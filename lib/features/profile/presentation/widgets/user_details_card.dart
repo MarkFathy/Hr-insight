@@ -36,10 +36,7 @@ class UserDetailsCard extends StatelessWidget {
                                 'غير متوفر')
                           : '',
                     ),
-                    Divider(
-                      height: 16,
-                      color: context.colors.divider,
-                    ),
+                    Divider(height: 16, color: context.colors.divider),
                     ProfileInfoItem(
                       title: 'القسم',
                       value: (state is ProfileLoadedState)
@@ -47,10 +44,7 @@ class UserDetailsCard extends StatelessWidget {
                                 'غير متوفر')
                           : '',
                     ),
-                    Divider(
-                      height: 16,
-                      color: context.colors.divider,
-                    ),
+                    Divider(height: 16, color: context.colors.divider),
                     ProfileInfoItem(
                       title: 'المسمى الوظيفي',
                       value: (state is ProfileLoadedState)
@@ -58,10 +52,7 @@ class UserDetailsCard extends StatelessWidget {
                                 'غير متوفر')
                           : '',
                     ),
-                    Divider(
-                      height: 16,
-                      color: context.colors.divider,
-                    ),
+                    Divider(height: 16, color: context.colors.divider),
                     ProfileInfoItem(
                       title: 'رقم الهاتف',
                       value: (state is ProfileLoadedState)
@@ -78,20 +69,14 @@ class UserDetailsCard extends StatelessWidget {
                           ? (state.managerProfile?.data?.email ?? '')
                           : '',
                     ),
-                    Divider(
-                      height: 14,
-                      color: Colors.white.withValues(alpha: 0.08),
-                    ),
+                    Divider(height: 16, color: context.colors.divider),
                     ProfileInfoItem(
                       title: 'رقم الهاتف',
                       value: (state is ProfileLoadedState)
                           ? (state.managerProfile?.data?.phone ?? 'غير متوفر')
                           : '',
                     ),
-                    Divider(
-                      height: 14,
-                      color: Colors.white.withValues(alpha: 0.08),
-                    ),
+                    Divider(height: 16, color: context.colors.divider),
                     ProfileInfoItem(
                       title: 'كود تسجيل الموظفين (PIN)',
                       selectable: true,

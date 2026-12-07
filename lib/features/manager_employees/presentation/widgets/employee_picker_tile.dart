@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
+import 'package:hr_app/core/shared/widgets/app_loading.dart';
 
 class EmployeePickerTile extends StatelessWidget {
   final bool isSelected;
@@ -64,16 +65,7 @@ class EmployeePickerTile extends StatelessWidget {
                       fit: BoxFit.cover,
                       placeholder: (context, url) => ColoredBox(
                         color: context.colors.surface,
-                        child: Center(
-                          child: SizedBox(
-                            width: 16,
-                            height: 16,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: context.colors.primary,
-                            ),
-                          ),
-                        ),
+                        child: const AppSpinner.centered(size: 16),
                       ),
                       errorWidget: (_, _, _) => Icon(
                         Icons.person_rounded,

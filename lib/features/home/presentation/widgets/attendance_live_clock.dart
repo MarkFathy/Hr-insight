@@ -57,66 +57,76 @@ class _AttendanceLiveClockState extends State<AttendanceLiveClock> {
     final dateStr = _fullDateFormatter.format(_currentTime);
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       decoration: BoxDecoration(
         color: colors.surfaceContainer,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: colors.primary.withValues(alpha: 0.15)),
+        borderRadius: context.radius.mdBorder,
+        border: Border.all(color: colors.border),
       ),
       child: Column(
         children: [
-          // Digital Time Display
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Text(
-                timeStr,
-                textDirection: TextDirection.ltr,
-                style: typography.h1.copyWith(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 26,
-                  letterSpacing: 1.5,
-                ),
-              ),
-              8.pw,
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                decoration: BoxDecoration(
-                  color: themeColor.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                child: Text(
-                  periodStr,
-                  style: typography.labelSmall.copyWith(
-                    color: themeColor,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 11,
+          // Digital Time Display (LTR + tabular figures prevent per-second jitter)
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  timeStr,
+                  style: typography.h1.copyWith(
+                    color: colors.textPrimary,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 28,
+                    letterSpacing: 1.2,
+                    fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
-              ),
-            ],
+                8.pw,
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: themeColor.withValues(alpha: 0.16),
+                    borderRadius: context.radius.xsBorder,
+                    border: Border.all(
+                      color: themeColor.withValues(alpha: 0.3),
+                    ),
+                  ),
+                  child: Text(
+                    periodStr,
+                    style: typography.labelMedium.copyWith(
+                      color: themeColor,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
-          6.ph,
+          8.ph,
 
           // Arabic Full Date
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                Icons.calendar_today_rounded,
-                size: 13,
-                color: colors.textTertiary,
+              ExcludeSemantics(
+                child: Icon(
+                  Icons.calendar_today_rounded,
+                  size: 14,
+                  color: colors.textSecondary,
+                ),
               ),
               6.pw,
-              Text(
-                dateStr,
-                style: typography.caption.copyWith(
-                  color: colors.textSecondary,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w500,
+              Flexible(
+                child: Text(
+                  dateStr,
+                  textAlign: TextAlign.center,
+                  style: typography.labelMedium.copyWith(
+                    color: colors.textSecondary,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
             ],
@@ -124,33 +134,34 @@ class _AttendanceLiveClockState extends State<AttendanceLiveClock> {
 
           // Additional Info for Check-out
           if (!widget.isCheckIn && widget.checkInTime != null) ...[
-            10.ph,
+            12.ph,
             Divider(color: colors.divider, height: 1),
-            10.ph,
+            12.ph,
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(
-                  Icons.check_circle_outline_rounded,
-                  size: 14,
-                  color: colors.success,
+                ExcludeSemantics(
+                  child: Icon(
+                    Icons.check_circle_outline_rounded,
+                    size: 15,
+                    color: colors.success,
+                  ),
                 ),
                 6.pw,
                 Text(
                   'تم تسجيل الحضور الساعة:',
-                  style: typography.caption.copyWith(
+                  style: typography.labelMedium.copyWith(
                     color: colors.textSecondary,
-                    fontSize: 11,
                   ),
                 ),
-                4.pw,
+                6.pw,
                 Text(
                   widget.checkInTime!,
                   textDirection: TextDirection.ltr,
-                  style: typography.labelSmall.copyWith(
+                  style: typography.labelMedium.copyWith(
                     color: colors.success,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
               ],

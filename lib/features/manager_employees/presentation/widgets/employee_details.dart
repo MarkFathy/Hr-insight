@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_app/app/di/service_locator.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
 import 'package:hr_app/core/shared/widgets/app_back_button.dart';
+import 'package:hr_app/core/shared/widgets/app_loading.dart';
 import 'package:hr_app/core/utils/connectivity_auto_restore_mixin.dart';
 import 'package:hr_app/features/authentication/domain/entities/employee_entity.dart';
 import 'package:hr_app/features/manager_attendance/data/models/attendance_params.dart';
@@ -134,16 +135,8 @@ class _EmployeeDetailsScreenState extends State<EmployeeDetailsScreen>
                           ? CachedNetworkImage(
                               imageUrl: validImageUrl,
                               fit: BoxFit.cover,
-                              placeholder: (context, url) => Center(
-                                child: SizedBox(
-                                  width: 22,
-                                  height: 22,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: context.colors.primary,
-                                  ),
-                                ),
-                              ),
+                              placeholder: (context, url) =>
+                                  const AppSpinner.centered(size: 22),
                               errorWidget: (context, url, error) => Icon(
                                 Icons.person,
                                 size: 55,

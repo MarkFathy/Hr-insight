@@ -7,6 +7,7 @@ import 'package:hr_app/core/extensions/extensions.dart';
 import 'package:hr_app/core/shared/widgets/app_back_button.dart';
 import 'package:hr_app/core/shared/widgets/app_empty_state.dart';
 import 'package:hr_app/core/shared/widgets/app_error_state.dart';
+import 'package:hr_app/core/shared/widgets/app_loading.dart';
 import 'package:hr_app/core/utils/connectivity_auto_restore_mixin.dart';
 import 'package:hr_app/features/employee_leaves/presentation/bloc/leaves_bloc.dart';
 import 'package:hr_app/features/employee_leaves/presentation/widgets/card_indicator.dart';
@@ -99,16 +100,29 @@ class _LeavesPageState extends State<LeavesPage>
           },
           child: BlocBuilder<LeavesBloc, LeavesState>(
             buildWhen: (prev, curr) =>
+                curr is LeavesInitialState ||
                 curr is LeavesLoadingState ||
                 curr is LeavesLoadedState ||
                 curr is LeavesErrorState,
             builder: (context, state) {
-              if (state is LeavesLoadingState) {
-                return ListView.builder(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.fromLTRB(0, 8, 0, 96),
-                  itemCount: 6,
-                  itemBuilder: (context, index) => const ListIndicator(),
+              if (state is LeavesLoadingState || state is LeavesInitialState) {
+                return Semantics(
+                  label: 'جاري تحميل طلبات الإجازات',
+                  child: Column(
+                    children: [
+                      const _LeaveFilterBarSkeleton(),
+                      const AppLoadingBar(isLoading: true),
+                      Expanded(
+                        child: ListView.builder(
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          padding: const EdgeInsets.fromLTRB(0, 8, 0, 96),
+                          itemCount: 6,
+                          itemBuilder: (context, index) =>
+                              const ListIndicator(),
+                        ),
+                      ),
+                    ],
+                  ),
                 );
               }
 
@@ -187,8 +201,10 @@ class _LeavesPageState extends State<LeavesPage>
                               physics: const AlwaysScrollableScrollPhysics(),
                               itemCount: filteredList.length,
                               itemBuilder: (context, index) => LeaveCard(
-                                leave: filteredList[
-                                    filteredList.length - 1 - index],
+                                leave:
+                                    filteredList[filteredList.length -
+                                        1 -
+                                        index],
                               ),
                             ),
                     ),
@@ -343,3 +359,50 @@ class _FilterChipItem extends StatelessWidget {
 }
 
 typedef LeavesScreen = LeavesPage;
+
+class _LeaveFilterBarSkeleton extends StatelessWidget {
+  const _LeaveFilterBarSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        border: Border(bottom: BorderSide(color: colors.border)),
+      ),
+      child: AppShimmer(
+        child: Row(
+          children: [
+            AppSkeletonBox(
+              width: 62,
+              height: 30,
+              borderRadius: context.radius.smBorder,
+            ),
+            8.pw,
+            AppSkeletonBox(
+              width: 92,
+              height: 30,
+              borderRadius: context.radius.smBorder,
+            ),
+            8.pw,
+            AppSkeletonBox(
+              width: 68,
+              height: 30,
+              borderRadius: context.radius.smBorder,
+            ),
+            8.pw,
+            AppSkeletonBox(
+              width: 72,
+              height: 30,
+              borderRadius: context.radius.smBorder,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
 import 'package:hr_app/core/shared/widgets/app_dialog_shell.dart';
+import 'package:hr_app/core/shared/widgets/app_loading.dart';
 
 /// Modal dialog that presents an interactive zoomable view of a user avatar or photo.
 class ProfileImageDialog extends StatelessWidget {
@@ -31,11 +32,9 @@ class ProfileImageDialog extends StatelessWidget {
           child: CachedNetworkImage(
             imageUrl: imageUrl,
             fit: BoxFit.contain,
-            placeholder: (context, url) => Center(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: CircularProgressIndicator(color: context.colors.primary),
-              ),
+            placeholder: (context, url) => const Padding(
+              padding: EdgeInsets.all(32),
+              child: AppSpinner.centered(),
             ),
             errorWidget: (context, url, error) => Center(
               child: Padding(

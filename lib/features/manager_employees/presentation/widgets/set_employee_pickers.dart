@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
+import 'package:hr_app/core/shared/widgets/app_loading.dart';
 import 'package:hr_app/features/manager_departments/presentation/bloc/departments_bloc.dart';
 import 'package:hr_app/features/manager_offices/presentation/bloc/offices_bloc.dart';
-import 'package:shimmer/shimmer.dart';
 
 class SetEmployeeOfficePicker extends StatelessWidget {
   final int? selectedOffice;
@@ -23,19 +23,7 @@ class SetEmployeeOfficePicker extends StatelessWidget {
         curr is OfficesErrorState,
     builder: (context, state) {
       if (state is OfficesLoadingState) {
-        return Shimmer.fromColors(
-          baseColor: context.colors.surface,
-          highlightColor: context.colors.primary,
-          child: DropdownButton<int>(
-            hint: const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 18.0),
-              child: Text('جارى تحميل المكاتب'),
-            ),
-            isExpanded: true,
-            items: const [],
-            onChanged: null,
-          ),
-        );
+        return const AppDropdownSkeleton();
       }
 
       if (state is OfficesLoadedState) {
@@ -95,32 +83,9 @@ class SetEmployeeDepartmentJobPicker extends StatelessWidget {
           if (state is DepartmentsLoadingState) {
             return Column(
               children: [
-                Shimmer.fromColors(
-                  baseColor: context.colors.surface,
-                  highlightColor: context.colors.primary,
-                  child: DropdownButton<int>(
-                    hint: const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 18.0),
-                      child: Text('جارى تحميل الأقسام'),
-                    ),
-                    isExpanded: true,
-                    items: const [],
-                    onChanged: null,
-                  ),
-                ),
-                Shimmer.fromColors(
-                  baseColor: context.colors.surface,
-                  highlightColor: context.colors.primary,
-                  child: DropdownButton<int>(
-                    hint: const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 18.0),
-                      child: Text('جارى تحميل الوظائف'),
-                    ),
-                    isExpanded: true,
-                    items: const [],
-                    onChanged: null,
-                  ),
-                ),
+                const AppDropdownSkeleton(),
+                10.ph,
+                const AppDropdownSkeleton(),
               ],
             );
           }

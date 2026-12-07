@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_app/app/di/service_locator.dart';
+import 'package:hr_app/core/shared/widgets/app_loading.dart';
 import 'package:hr_app/core/utils/connectivity_auto_restore_mixin.dart';
 import 'package:hr_app/features/authentication/presentation/bloc/auth_bloc.dart';
 import 'package:hr_app/features/home/presentation/pages/navigation_page.dart';
@@ -52,7 +53,7 @@ class _RoutingPageState extends State<RoutingPage>
       value: _bloc,
       child: BlocBuilder<AuthBloc, AuthState>(
         builder: (context, state) => (state is AuthLoadingState)
-            ? const Center(child: CircularProgressIndicator())
+            ? const AppSpinner.centered(size: 32)
             : state is AuthSuccessState
             ? NavigationPage(isEmployee: state.isEmployee)
             : const IntroPage(),

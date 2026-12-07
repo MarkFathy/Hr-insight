@@ -4,11 +4,11 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
+import 'package:hr_app/core/shared/widgets/app_loading.dart';
 import 'package:hr_app/core/utils/navigation_helper.dart';
 import 'package:hr_app/features/authentication/domain/entities/employee_entity.dart';
 import 'package:hr_app/features/manager_employees/presentation/bloc/employees_bloc.dart';
 import 'package:hr_app/features/manager_employees/presentation/widgets/employee_details.dart';
-import 'package:shimmer/shimmer.dart';
 
 class EmployeeCard extends StatelessWidget {
   final EmployeeDataEntity employee;
@@ -196,105 +196,64 @@ class EmployeeIndicator extends StatelessWidget {
   Widget build(BuildContext context) => Material(
     color: context.colors.surface,
     shape: RoundedRectangleBorder(
-      side: BorderSide(color: context.colors.primary),
-      borderRadius: context.radius.smBorder,
+      side: BorderSide(color: context.colors.border),
+      borderRadius: context.radius.mdBorder,
     ),
     child: Padding(
-      padding: const EdgeInsets.all(10.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [
-          Shimmer.fromColors(
-            baseColor: Colors.grey.shade700,
-            highlightColor: context.colors.surface,
-            direction: ShimmerDirection.rtl,
-            child: Container(
-              margin: const EdgeInsets.only(
-                top: 10,
-                bottom: 10,
-                left: 60,
-                right: 10,
-              ),
-              decoration: BoxDecoration(
-                color: Colors.grey.shade700,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey.shade700,
-                    blurRadius: 3,
-                    spreadRadius: 2,
-                    blurStyle: BlurStyle.inner,
+      padding: const EdgeInsets.all(12),
+      child: AppShimmer(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                const AppSkeletonBox.circle(size: 36),
+                8.pw,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AppSkeletonBox(
+                        width: 82,
+                        height: 12,
+                        borderRadius: context.radius.xsBorder,
+                      ),
+                      5.ph,
+                      AppSkeletonBox(
+                        width: 100,
+                        height: 10,
+                        borderRadius: context.radius.xsBorder,
+                      ),
+                    ],
                   ),
-                ],
-                borderRadius: context.radius.smBorder,
-              ),
-              child: const SizedBox(height: 10),
+                ),
+              ],
             ),
-          ),
-          Shimmer.fromColors(
-            baseColor: Colors.grey.shade700,
-            highlightColor: context.colors.surface,
-            direction: ShimmerDirection.rtl,
-            child: Container(
-              margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-              decoration: BoxDecoration(
-                color: Colors.grey.shade700,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey.shade700,
-                    blurRadius: 3,
-                    spreadRadius: 2,
-                    blurStyle: BlurStyle.inner,
-                  ),
-                ],
-                borderRadius: context.radius.smBorder,
+            Divider(height: 12, color: context.colors.divider),
+            ...List.generate(
+              3,
+              (index) => Padding(
+                padding: const EdgeInsets.symmetric(vertical: 2),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    AppSkeletonBox(
+                      width: 38,
+                      height: 10,
+                      borderRadius: context.radius.xsBorder,
+                    ),
+                    AppSkeletonBox(
+                      width: 58,
+                      height: 10,
+                      borderRadius: context.radius.xsBorder,
+                    ),
+                  ],
+                ),
               ),
-              child: const SizedBox(height: 7),
             ),
-          ),
-          Shimmer.fromColors(
-            baseColor: Colors.grey.shade700,
-            highlightColor: context.colors.surface,
-            direction: ShimmerDirection.rtl,
-            child: Container(
-              margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-              decoration: BoxDecoration(
-                color: Colors.grey.shade700,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey.shade700,
-                    blurRadius: 3,
-                    spreadRadius: 2,
-                    blurStyle: BlurStyle.inner,
-                  ),
-                ],
-                borderRadius: context.radius.smBorder,
-              ),
-              child: const SizedBox(height: 7),
-            ),
-          ),
-          Shimmer.fromColors(
-            baseColor: Colors.grey.shade700,
-            highlightColor: context.colors.surface,
-            direction: ShimmerDirection.rtl,
-            child: Container(
-              margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-              decoration: BoxDecoration(
-                color: Colors.grey.shade700,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey.shade700,
-                    blurRadius: 3,
-                    spreadRadius: 2,
-                    blurStyle: BlurStyle.inner,
-                  ),
-                ],
-                borderRadius: context.radius.smBorder,
-              ),
-              child: const SizedBox(height: 7),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     ),
   );

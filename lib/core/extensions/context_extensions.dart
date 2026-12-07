@@ -35,8 +35,8 @@ class AppColors {
   Color get warning => MyColors.warningColor;
   Color get info => const Color(0xFF38BDF8);
 
-  Color get shimmerBase => const Color(0xFF11141C);
-  Color get shimmerHighlight => const Color(0xFF1A1E28);
+  Color get shimmerBase => surfaceContainer;
+  Color get shimmerHighlight => surfaceContainerHigh;
 }
 
 /// Standardized typography presets across the application.
@@ -80,9 +80,8 @@ class AppTypography {
       const TextStyle(fontSize: 12, fontWeight: FontWeight.w400);
   TextStyle get caption =>
       _textTheme.bodySmall ?? const TextStyle(fontSize: 13);
-  TextStyle get numeric => body.copyWith(
-    fontFeatures: const [FontFeature.tabularFigures()],
-  );
+  TextStyle get numeric =>
+      body.copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
 }
 
 /// Standardized radius tokens across the application.

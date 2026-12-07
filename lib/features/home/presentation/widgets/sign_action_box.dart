@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
 import 'package:hr_app/core/shared/widgets/animated_switch.dart';
-import 'package:shimmer/shimmer.dart';
+import 'package:hr_app/core/shared/widgets/app_loading.dart';
 
 /// The interactive fingerprint sign action button on the home dashboard.
 class SignActionBox extends StatelessWidget {
@@ -45,14 +45,12 @@ class SignActionBox extends StatelessWidget {
               child: AnimatedSwitch(
                 isFadeTransition: true,
                 child: isLoading
-                    ? Shimmer.fromColors(
-                        baseColor: const Color(0x610B0D14),
-                        highlightColor: Colors.white,
-                        period: const Duration(milliseconds: 400),
-                        child: const Icon(
-                          Icons.fingerprint,
+                    ? const SizedBox(
+                        width: 48,
+                        height: 48,
+                        child: AppSpinner.centered(
+                          strokeWidth: 2.6,
                           color: Color(0xFF0B0D14),
-                          size: 48,
                         ),
                       )
                     : const Icon(

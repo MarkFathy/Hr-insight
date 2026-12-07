@@ -6,6 +6,7 @@ import 'package:hr_app/app/di/service_locator.dart';
 import 'package:hr_app/core/constants/app_images.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
 import 'package:hr_app/core/shared/widgets/app_error_state.dart';
+import 'package:hr_app/core/shared/widgets/app_loading.dart';
 import 'package:hr_app/core/shared/widgets/app_section_header.dart';
 import 'package:hr_app/core/shared/widgets/app_snack_bar.dart';
 import 'package:hr_app/core/utils/connectivity_auto_restore_mixin.dart';
@@ -62,12 +63,18 @@ class _ProfilePageState extends State<ProfilePage>
               color: screenCtx.colors.primary,
               backgroundColor: screenCtx.colors.surface,
               onRefresh: () async {
-                screenCtx.read<ProfileBloc>().add(
-                  GetProfileEvent(isEmployee: isEmployee),
-                );
+                final bloc = screenCtx.read<ProfileBloc>()
+                  ..add(GetProfileEvent(isEmployee: isEmployee));
+                await bloc.stream
+                    .firstWhere((s) => s is! ProfileLoadingState)
+                    .timeout(
+                      const Duration(seconds: 10),
+                      onTimeout: () => const ProfileState.initial(),
+                    );
               },
               child: BlocBuilder<ProfileBloc, ProfileState>(
                 buildWhen: (prev, curr) =>
+                    curr is ProfileInitialState ||
                     curr is ProfileLoadingState ||
                     curr is ProfileLoadedState ||
                     curr is ProfileErrorState,
@@ -314,14 +321,7 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog>
             ),
             onPressed: isLoading ? null : _onDeletePressed,
             child: isLoading
-                ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: Colors.white,
-                    ),
-                  )
+                ? const AppSpinner(size: 18, color: Colors.white)
                 : const Text('حذف نهائي'),
           ),
         ],

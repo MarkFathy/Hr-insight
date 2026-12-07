@@ -9,7 +9,6 @@ import 'package:hr_app/core/shared/widgets/animated_switch.dart';
 import 'package:hr_app/core/shared/widgets/app_back_button.dart';
 import 'package:hr_app/core/shared/widgets/app_button.dart';
 import 'package:hr_app/core/shared/widgets/app_snack_bar.dart';
-import 'package:hr_app/core/shared/widgets/button_indicator.dart';
 import 'package:hr_app/core/utils/connectivity_auto_restore_mixin.dart';
 import 'package:hr_app/core/utils/navigation_helper.dart';
 import 'package:hr_app/features/authentication/domain/entities/employee_register_params.dart';
@@ -212,21 +211,18 @@ class _EmployeeSignUpPageState extends State<EmployeeSignUpPage>
                                                     if (bloc.info == null) {
                                                       return const SizedBox.shrink();
                                                     }
-                                                    return state
-                                                            is AuthLoadingState
-                                                        ? const ButtonIndicator()
-                                                        : AppButton(
-                                                            title:
-                                                                _currentIndex ==
-                                                                    _forms.length -
-                                                                        1
-                                                                ? 'انشاء الحساب'
-                                                                : 'التالى',
-                                                            onTap: () =>
-                                                                _handleStepNext(
-                                                                  bloc,
-                                                                ),
-                                                          );
+                                                    return AppButton(
+                                                      title:
+                                                          _currentIndex ==
+                                                              _forms.length - 1
+                                                          ? 'انشاء الحساب'
+                                                          : 'التالى',
+                                                      isLoading:
+                                                          state
+                                                              is AuthLoadingState,
+                                                      onTap: () =>
+                                                          _handleStepNext(bloc),
+                                                    );
                                                   },
                                                 ),
                                               ],

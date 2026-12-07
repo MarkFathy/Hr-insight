@@ -20,6 +20,9 @@ class AppTextField extends StatefulWidget {
   final Widget? prefixIcon;
   final Widget? suffixIcon;
   final EdgeInsetsGeometry? padding;
+  final Iterable<String>? autofillHints;
+  final TextInputAction? textInputAction;
+  final void Function(String value)? onFieldSubmitted;
 
   const AppTextField({
     super.key,
@@ -38,6 +41,9 @@ class AppTextField extends StatefulWidget {
     this.prefixIcon,
     this.suffixIcon,
     this.padding,
+    this.autofillHints,
+    this.textInputAction,
+    this.onFieldSubmitted,
     this.hintText,
     TextInputType? keyboardType,
     String? lable,
@@ -66,6 +72,7 @@ class _AppTextFieldState extends State<AppTextField> {
 
     if (widget.isPassword) {
       effectiveSuffixIcon = IconButton(
+        tooltip: _obscureText ? 'إظهار كلمة المرور' : 'إخفاء كلمة المرور',
         icon: Icon(
           _obscureText
               ? Icons.visibility_outlined
@@ -90,8 +97,11 @@ class _AppTextFieldState extends State<AppTextField> {
         autocorrect: false,
         enabled: widget.enabled,
         keyboardType: widget.type,
+        textInputAction: widget.textInputAction,
+        autofillHints: widget.autofillHints,
         inputFormatters: widget.inputFormatters,
         onChanged: widget.onChange,
+        onFieldSubmitted: widget.onFieldSubmitted,
         maxLines: widget.isMultiLine ? 3 : 1,
         obscureText: widget.isPassword && _obscureText,
         style: context.typography.body.copyWith(

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
+import 'package:hr_app/core/shared/widgets/app_loading.dart';
 import 'package:hr_app/core/shared/widgets/app_snack_bar.dart';
 import 'package:hr_app/core/utils/connectivity_auto_restore_mixin.dart';
 import 'package:hr_app/features/manager_offices/presentation/bloc/offices_bloc.dart';
@@ -156,14 +157,7 @@ class _MapPickerState extends State<MapPicker>
             tooltip: 'موقعي الحالي',
             onPressed: _loadingLocation ? null : _goToMyLocation,
             child: _loadingLocation
-                ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: Colors.white,
-                    ),
-                  )
+                ? const AppSpinner(size: 18, color: Colors.white)
                 : const Icon(
                     Icons.my_location_rounded,
                     color: Colors.white,

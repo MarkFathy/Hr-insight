@@ -72,72 +72,82 @@ class IntroSlideWidget extends StatelessWidget {
   final bool firstPage;
 
   @override
-  Widget build(BuildContext context) => ResponsiveContainer(
-    maxWidth: 520,
-    alignment: Alignment.center,
-    padding: const EdgeInsets.symmetric(horizontal: 20),
-    child: Column(
-      children: [
-        const Spacer(),
-        Flexible(
-          flex: 4,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxHeight: 280),
-            child: LottieBuilder.asset(image),
-          ),
-        ),
-        16.ph,
-        Text(
-          title,
-          textAlign: TextAlign.center,
-          style: context.typography.h2.copyWith(
-            fontWeight: FontWeight.w600,
-            color: context.colors.textPrimary,
-          ),
-        ),
-        12.ph,
-        Text(
-          sub,
-          textAlign: TextAlign.center,
-          style: context.typography.body.copyWith(
-            color: context.colors.textSecondary,
-          ),
-        ),
-        const Spacer(),
-        if (firstPage)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 24),
-            child: Row(
+  Widget build(BuildContext context) => SafeArea(
+    child: ResponsiveContainer(
+      maxWidth: 520,
+      alignment: Alignment.center,
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(
+        children: [
+          Expanded(
+            child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                LottieBuilder.asset(AppImages.lSlideUp, height: 36, width: 36),
-                8.pw,
+                Flexible(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxHeight: 280),
+                    child: LottieBuilder.asset(image),
+                  ),
+                ),
+                16.ph,
                 Text(
-                  'اسحب للأعلى',
-                  style: context.typography.titleMedium.copyWith(
-                    color: context.colors.primary,
+                  title,
+                  textAlign: TextAlign.center,
+                  style: context.typography.h2.copyWith(
                     fontWeight: FontWeight.w600,
+                    color: context.colors.textPrimary,
+                  ),
+                ),
+                12.ph,
+                Text(
+                  sub,
+                  textAlign: TextAlign.center,
+                  style: context.typography.body.copyWith(
+                    color: context.colors.textSecondary,
                   ),
                 ),
               ],
             ),
           ),
-        if (lastPage)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 24),
-            child: AppButton(
-              title: 'ابدأ الآن',
-              onTap: () {
-                unawaited(
-                  NavigationHelper.nextScreenNamed<void>(
-                    context,
-                    UserTypePage.routeName,
+          if (firstPage)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  LottieBuilder.asset(
+                    AppImages.lSlideUp,
+                    height: 36,
+                    width: 36,
                   ),
-                );
-              },
+                  8.pw,
+                  Text(
+                    'اسحب للأعلى',
+                    style: context.typography.titleMedium.copyWith(
+                      color: context.colors.primary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-      ],
+          if (lastPage)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: AppButton(
+                title: 'ابدأ الآن',
+                onTap: () {
+                  unawaited(
+                    NavigationHelper.nextScreenNamed<void>(
+                      context,
+                      UserTypePage.routeName,
+                    ),
+                  );
+                },
+              ),
+            ),
+        ],
+      ),
     ),
   );
 }

@@ -7,6 +7,7 @@ import 'package:hr_app/core/extensions/extensions.dart';
 import 'package:hr_app/core/shared/widgets/app_back_button.dart';
 import 'package:hr_app/core/shared/widgets/app_empty_state.dart';
 import 'package:hr_app/core/shared/widgets/app_error_state.dart';
+import 'package:hr_app/core/shared/widgets/app_loading.dart';
 import 'package:hr_app/core/shared/widgets/app_snack_bar.dart';
 import 'package:hr_app/core/utils/connectivity_auto_restore_mixin.dart';
 import 'package:hr_app/core/utils/navigation_helper.dart';
@@ -126,11 +127,8 @@ class _DepartmentsPageState extends State<DepartmentsPage>
                                   child: _SummaryBanner(departments: deptList),
                                 ),
                               if (isLoading && deptList.isNotEmpty)
-                                SliverToBoxAdapter(
-                                  child: LinearProgressIndicator(
-                                    color: colors.primary,
-                                    backgroundColor: colors.secondary,
-                                  ),
+                                const SliverToBoxAdapter(
+                                  child: AppLoadingBar(isLoading: true),
                                 ),
                               if (isLoading && deptList.isEmpty)
                                 SliverList(

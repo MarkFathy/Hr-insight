@@ -4,11 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_app/core/constants/app_images.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
+import 'package:hr_app/core/shared/widgets/app_loading.dart';
 import 'package:hr_app/core/utils/navigation_helper.dart';
 import 'package:hr_app/features/manager_offices/domain/entities/offices_entity.dart';
 import 'package:hr_app/features/manager_offices/presentation/bloc/offices_bloc.dart';
 import 'package:hr_app/features/manager_offices/presentation/widgets/office_details.dart';
-import 'package:shimmer/shimmer.dart';
 
 class OfficeCard extends StatelessWidget {
   final OfficeDataEntity office;
@@ -164,51 +164,37 @@ class OfficesIndicator extends StatelessWidget {
   Widget build(BuildContext context) => Material(
     color: context.colors.surface,
     shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(16),
-      side: BorderSide(color: context.colors.primary.withValues(alpha: 0.2)),
+      borderRadius: context.radius.lgBorder,
+      side: BorderSide(color: context.colors.border),
     ),
     child: Padding(
       padding: const EdgeInsets.all(12),
-      child: Shimmer.fromColors(
-        baseColor: Colors.grey.shade800,
-        highlightColor: Colors.grey.shade600,
+      child: AppShimmer(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Container(
+            AppSkeletonBox(
               width: 80,
               height: 12,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(4),
-              ),
+              borderRadius: context.radius.xsBorder,
             ),
-            Container(
+            AppSkeletonBox(
               width: 65,
               height: 65,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
-              ),
+              borderRadius: context.radius.mdBorder,
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Container(
+                AppSkeletonBox(
                   width: 45,
                   height: 14,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
+                  borderRadius: context.radius.xsBorder,
                 ),
-                Container(
+                AppSkeletonBox(
                   width: 45,
                   height: 14,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
+                  borderRadius: context.radius.xsBorder,
                 ),
               ],
             ),

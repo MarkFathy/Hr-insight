@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
 import 'package:hr_app/core/shared/widgets/app_back_button.dart';
 import 'package:hr_app/core/shared/widgets/app_error_state.dart';
+import 'package:hr_app/core/shared/widgets/app_loading.dart';
 import 'package:hr_app/core/utils/connectivity_auto_restore_mixin.dart';
 import 'package:hr_app/features/employee_attendance/domain/entities/attendance_entity.dart';
 import 'package:hr_app/features/employee_attendance/presentation/bloc/attendance_bloc.dart';
@@ -63,23 +64,33 @@ class _AttendanceCalendarState extends State<AttendanceCalendar>
       leading: const AppBackButton(),
       centerTitle: true,
       actions: [
-        IconButton(
-          icon: const Icon(Icons.refresh),
-          tooltip: 'تحديث البيانات',
-          onPressed: () =>
-              context.read<AttendanceBloc>().add(const GetAttendanceEvent()),
+        BlocSelector<AttendanceBloc, AttendanceState, bool>(
+          selector: (state) =>
+              state is AttendanceLoadingState ||
+              state is AttendanceInitialState,
+          builder: (context, isLoading) => IconButton(
+            icon: isLoading
+                ? const AppSpinner(size: 18)
+                : const Icon(Icons.refresh),
+            tooltip: isLoading ? 'جاري تحميل البيانات' : 'تحديث البيانات',
+            onPressed: isLoading
+                ? null
+                : () => context.read<AttendanceBloc>().add(
+                    const GetAttendanceEvent(),
+                  ),
+          ),
         ),
       ],
     ),
     body: BlocBuilder<AttendanceBloc, AttendanceState>(
       buildWhen: (prev, curr) =>
+          curr is AttendanceInitialState ||
           curr is AttendanceLoadingState ||
           curr is AttendanceLoadedState ||
           curr is AttendanceErrorState,
       builder: (context, state) {
-        if (state is AttendanceInitialState) {
-          return const SizedBox.shrink();
-        }
+        final isLoading =
+            state is AttendanceLoadingState || state is AttendanceInitialState;
         if (state is AttendanceErrorState) {
           return RefreshIndicator(
             color: context.colors.primary,
@@ -166,93 +177,101 @@ class _AttendanceCalendarState extends State<AttendanceCalendar>
           }
         }
 
-        return Column(
-          children: [
-            _AttendanceSummaryBar(
-              totalDays: monthTotalDays,
-              completedDays: monthCompletedDays,
-            ),
-            Expanded(
-              child: MonthView(
-                controller: _eventController,
-                monthViewStyle: MonthViewStyle(
-                  showBorder: false,
-                  minMonth: _minMonth,
-                  maxMonth: _maxMonth,
-                  initialMonth: _signatureMonth,
-                  useAvailableVerticalSpace: true,
-                  hideDaysNotInMonth: true,
-                  pagePhysics: const NeverScrollableScrollPhysics(),
-                  pageViewPhysics: const PageScrollPhysics(),
-                  safeAreaOption: const SafeAreaOption(top: false),
-                ),
-                monthViewThemeSettings: MonthViewThemeSettings(
-                  headerStyle: HeaderStyle(
-                    leftIconConfig: IconDataConfig(
-                      color: context.colors.textSecondary,
-                      size: 20,
-                    ),
-                    rightIconConfig: IconDataConfig(
-                      color: context.colors.textSecondary,
-                      size: 20,
-                    ),
-                    decoration: BoxDecoration(
-                      color: context.colors.surface,
-                      border: Border(
-                        bottom: BorderSide(color: context.colors.border),
+        return AppShimmerScope(
+          isLoading: isLoading,
+          child: Column(
+            children: [
+              _AttendanceSummaryBar(
+                totalDays: monthTotalDays,
+                completedDays: monthCompletedDays,
+                isLoading: isLoading,
+              ),
+              AppLoadingBar(isLoading: isLoading),
+              Expanded(
+                child: MonthView(
+                  controller: _eventController,
+                  monthViewStyle: MonthViewStyle(
+                    showBorder: false,
+                    minMonth: _minMonth,
+                    maxMonth: _maxMonth,
+                    initialMonth: _signatureMonth,
+                    useAvailableVerticalSpace: true,
+                    hideDaysNotInMonth: true,
+                    pagePhysics: const NeverScrollableScrollPhysics(),
+                    pageViewPhysics: const PageScrollPhysics(),
+                    safeAreaOption: const SafeAreaOption(top: false),
+                  ),
+                  monthViewThemeSettings: MonthViewThemeSettings(
+                    headerStyle: HeaderStyle(
+                      leftIconConfig: IconDataConfig(
+                        color: context.colors.textSecondary,
+                        size: 20,
+                      ),
+                      rightIconConfig: IconDataConfig(
+                        color: context.colors.textSecondary,
+                        size: 20,
+                      ),
+                      decoration: BoxDecoration(
+                        color: context.colors.surface,
+                        border: Border(
+                          bottom: BorderSide(color: context.colors.border),
+                        ),
+                      ),
+                      headerTextStyle: context.typography.titleMedium.copyWith(
+                        color: context.colors.textPrimary,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
-                    headerTextStyle: context.typography.titleMedium.copyWith(
-                      color: context.colors.textPrimary,
-                      fontWeight: FontWeight.w600,
-                    ),
                   ),
-                ),
-                monthViewBuilders: MonthViewBuilders(
-                  weekDayBuilder: (day) => Material(
-                    color: context.colors.surfaceContainer,
-                    child: Center(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 8),
-                        child: Text(
-                          _weekDays[day % _weekDays.length],
-                          style: context.typography.labelSmall.copyWith(
-                            color: context.colors.textSecondary,
+                  monthViewBuilders: MonthViewBuilders(
+                    weekDayBuilder: (day) => Material(
+                      color: context.colors.surfaceContainer,
+                      child: Center(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          child: Text(
+                            _weekDays[day % _weekDays.length],
+                            style: context.typography.labelSmall.copyWith(
+                              color: context.colors.textSecondary,
+                            ),
                           ),
                         ),
                       ),
                     ),
+                    cellBuilder:
+                        (date, events, isToday, isInMonth, hideDaysNotInMonth) {
+                          if (!isInMonth) return const SizedBox.shrink();
+
+                          if (isLoading) {
+                            return DayIndicator(
+                              day: date.day.toString(),
+                              isToday: isToday,
+                            );
+                          }
+
+                          final dateKey = _dayDateFormat.format(date);
+                          final dayEntry = attendanceMap[dateKey];
+
+                          return DayWidget(
+                            date: date,
+                            dayData: dayEntry?.data,
+                            formattedAttendanceTime:
+                                dayEntry?.formattedAttendanceTime,
+                            formattedDepartureTime:
+                                dayEntry?.formattedDepartureTime,
+                          );
+                        },
+                    onPageChange: (date, pageIndex) {
+                      setState(() => _signatureMonth = date);
+                    },
+                    onCellTap: (events, date) {},
+                    onEventTap: (event, date) {},
+                    onDateLongPress: (date) {},
                   ),
-                  cellBuilder:
-                      (date, events, isToday, isInMonth, hideDaysNotInMonth) {
-                        if (!isInMonth) return const SizedBox.shrink();
-
-                        if (state is AttendanceLoadingState) {
-                          return DayIndicator(day: date.day.toString());
-                        }
-
-                        final dateKey = _dayDateFormat.format(date);
-                        final dayEntry = attendanceMap[dateKey];
-
-                        return DayWidget(
-                          date: date,
-                          dayData: dayEntry?.data,
-                          formattedAttendanceTime:
-                              dayEntry?.formattedAttendanceTime,
-                          formattedDepartureTime:
-                              dayEntry?.formattedDepartureTime,
-                        );
-                      },
-                  onPageChange: (date, pageIndex) {
-                    setState(() => _signatureMonth = date);
-                  },
-                  onCellTap: (events, date) {},
-                  onEventTap: (event, date) {},
-                  onDateLongPress: (date) {},
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         );
       },
     ),
@@ -262,10 +281,12 @@ class _AttendanceCalendarState extends State<AttendanceCalendar>
 class _AttendanceSummaryBar extends StatelessWidget {
   final int totalDays;
   final int completedDays;
+  final bool isLoading;
 
   const _AttendanceSummaryBar({
     required this.totalDays,
     required this.completedDays,
+    required this.isLoading,
   });
 
   @override
@@ -281,6 +302,7 @@ class _AttendanceSummaryBar extends StatelessWidget {
           label: 'أيام الحضور',
           value: '$totalDays',
           color: context.colors.primary,
+          isLoading: isLoading,
         ),
         16.pw,
         Container(width: 1, height: 24, color: context.colors.divider),
@@ -289,6 +311,7 @@ class _AttendanceSummaryBar extends StatelessWidget {
           label: 'ورديات مكتملة',
           value: '$completedDays',
           color: context.colors.success,
+          isLoading: isLoading,
         ),
         const Spacer(),
         _LegendDot(label: 'اليوم', color: context.colors.primary),
@@ -303,25 +326,37 @@ class _SummaryMetric extends StatelessWidget {
   final String label;
   final String value;
   final Color color;
+  final bool isLoading;
 
   const _SummaryMetric({
     required this.label,
     required this.value,
     required this.color,
+    required this.isLoading,
   });
 
   @override
   Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      Text(
-        value,
-        style: context.typography.numeric.copyWith(
-          color: color,
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
+      if (isLoading)
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 2),
+          child: AppSkeletonBox(
+            width: 22,
+            height: 18,
+            borderRadius: context.radius.xsBorder,
+          ),
+        )
+      else
+        Text(
+          value,
+          style: context.typography.numeric.copyWith(
+            color: color,
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          ),
         ),
-      ),
       6.pw,
       Text(
         label,

@@ -6,6 +6,7 @@ import 'package:hr_app/app/di/service_locator.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
 import 'package:hr_app/core/shared/widgets/app_back_button.dart';
 import 'package:hr_app/core/shared/widgets/app_error_state.dart';
+import 'package:hr_app/core/shared/widgets/app_loading.dart';
 import 'package:hr_app/core/utils/connectivity_auto_restore_mixin.dart';
 import 'package:hr_app/features/authentication/domain/entities/employee_entity.dart';
 import 'package:hr_app/features/manager_attendance/data/models/attendance_params.dart';
@@ -13,7 +14,6 @@ import 'package:hr_app/features/manager_attendance/presentation/bloc/manager_att
 import 'package:hr_app/features/manager_attendance/presentation/widgets/monthly_signatures_calendar.dart';
 import 'package:hr_app/features/manager_employees/presentation/bloc/employees_bloc.dart';
 import 'package:hr_app/features/manager_employees/presentation/widgets/employee_picker_sheet.dart';
-import 'package:shimmer/shimmer.dart';
 
 class ManagerAttendancePage extends StatefulWidget {
   static const routeName = '/manager-attendance';
@@ -187,20 +187,7 @@ class _EmployeeSelectorBar extends StatelessWidget {
       },
       builder: (context, data) {
         if (data.isLoading) {
-          return Container(
-            height: 44,
-            decoration: BoxDecoration(
-              color: colors.secondary.withValues(alpha: 0.5),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Center(
-              child: Shimmer.fromColors(
-                baseColor: Colors.transparent,
-                highlightColor: colors.primary,
-                child: const Text('جاري تحميل الموظفين...'),
-              ),
-            ),
-          );
+          return const AppDropdownSkeleton();
         }
 
         final employeesList = data.employees;

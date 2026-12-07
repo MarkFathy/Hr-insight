@@ -4,11 +4,11 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
+import 'package:hr_app/core/shared/widgets/app_loading.dart';
 import 'package:hr_app/features/authentication/presentation/bloc/auth_bloc.dart';
 import 'package:hr_app/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:hr_app/features/profile/presentation/widgets/logout_confirmation_dialog.dart';
 import 'package:hr_app/features/profile/presentation/widgets/profile_image_dialog.dart';
-import 'package:shimmer/shimmer.dart';
 
 /// Top profile header displaying the user's avatar, name, role badge, and logout trigger.
 class UserHeaderCard extends StatelessWidget {
@@ -19,10 +19,14 @@ class UserHeaderCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BlocBuilder<ProfileBloc, ProfileState>(
     buildWhen: (prev, curr) =>
+        curr is ProfileInitialState ||
         curr is ProfileLoadingState ||
         curr is ProfileLoadedState ||
         curr is ProfileErrorState,
     builder: (context, state) {
+      final isLoading =
+          state is ProfileLoadingState || state is ProfileInitialState;
+
       final imageUrl = isEmployee
           ? (state is ProfileLoadedState
                 ? (state.employeeProfile?.data?.image.toValidImageUrl ?? '')
@@ -44,96 +48,91 @@ class UserHeaderCard extends StatelessWidget {
             child: Row(
               children: [
                 // Avatar
-                if (state is ProfileLoadingState)
-                  Shimmer.fromColors(
-                    baseColor: context.colors.shimmerBase,
-                    highlightColor: context.colors.shimmerHighlight,
-                    child: Container(
-                      width: 60,
-                      height: 60,
-                      decoration: const BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.white,
-                      ),
-                    ),
-                  )
-                else ...[
-                  GestureDetector(
-                    onTap: imageUrl.isNotEmpty
-                        ? () => ProfileImageDialog.show(context, imageUrl)
-                        : null,
-                    child: Container(
-                      width: 60,
-                      height: 60,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: context.colors.surfaceContainer,
-                        border: Border.all(
-                          color: context.colors.border,
-                          width: 1.5,
-                        ),
-                      ),
-                      child: ClipOval(
-                        child: CachedNetworkImage(
-                          imageUrl: imageUrl,
-                          fit: BoxFit.contain,
-                          placeholder: (context, url) => ColoredBox(
-                            color: context.colors.surfaceContainer,
-                            child: Icon(
-                              Icons.person_2_outlined,
-                              color: context.colors.textSecondary,
-                            ),
+                if (isLoading)
+                  const AppShimmer(child: AppSkeletonBox.circle(size: 60))
+                else
+                  Semantics(
+                    button: imageUrl.isNotEmpty,
+                    label: imageUrl.isNotEmpty
+                        ? 'عرض الصورة الشخصية'
+                        : 'الصورة الشخصية',
+                    child: GestureDetector(
+                      onTap: imageUrl.isNotEmpty
+                          ? () => ProfileImageDialog.show(context, imageUrl)
+                          : null,
+                      child: Container(
+                        width: 60,
+                        height: 60,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: context.colors.surfaceContainer,
+                          border: Border.all(
+                            color: context.colors.border,
+                            width: 1.5,
                           ),
-                          errorWidget: (context, url, error) => ColoredBox(
-                            color: context.colors.surfaceContainer,
-                            child: Icon(
-                              Icons.person_2_outlined,
-                              color: context.colors.textSecondary,
+                        ),
+                        child: ClipOval(
+                          child: CachedNetworkImage(
+                            imageUrl: imageUrl,
+                            width: 60,
+                            height: 60,
+                            fit: BoxFit.cover,
+                            placeholder: (context, url) => ColoredBox(
+                              color: context.colors.surfaceContainer,
+                              child: Icon(
+                                Icons.person_2_outlined,
+                                color: context.colors.textSecondary,
+                              ),
+                            ),
+                            errorWidget: (context, url, error) => ColoredBox(
+                              color: context.colors.surfaceContainer,
+                              child: Icon(
+                                Icons.person_2_outlined,
+                                color: context.colors.textSecondary,
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
                   ),
-                ],
                 14.pw,
                 // Name & Role / Company
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (state is ProfileLoadingState) ...[
-                        Shimmer.fromColors(
-                          baseColor: Colors.blueGrey.shade700,
-                          highlightColor: context.colors.surface,
-                          child: Container(
-                            width: 120,
-                            height: 16,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(4),
-                            ),
+                      if (isLoading)
+                        AppShimmer(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              AppSkeletonBox(
+                                width: 128,
+                                height: 16,
+                                borderRadius: context.radius.xsBorder,
+                              ),
+                              6.ph,
+                              AppSkeletonBox(
+                                width: 164,
+                                height: 12,
+                                borderRadius: context.radius.xsBorder,
+                              ),
+                              8.ph,
+                              AppSkeletonBox(
+                                width: 56,
+                                height: 20,
+                                borderRadius: context.radius.xsBorder,
+                              ),
+                            ],
                           ),
-                        ),
-                        6.ph,
-                        Shimmer.fromColors(
-                          baseColor: Colors.blueGrey.shade700,
-                          highlightColor: context.colors.surface,
-                          child: Container(
-                            width: 80,
-                            height: 12,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                          ),
-                        ),
-                      ] else if (isEmployee && state is ProfileLoadedState) ...[
+                        )
+                      else if (isEmployee && state is ProfileLoadedState) ...[
                         Text(
                           state.employeeProfile?.data?.name ?? '',
                           style: context.typography.titleMedium.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
+                            fontWeight: FontWeight.w700,
+                            color: context.colors.textPrimary,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -142,7 +141,7 @@ class UserHeaderCard extends StatelessWidget {
                         Text(
                           state.employeeProfile?.data?.email ?? '',
                           style: context.typography.bodySmall.copyWith(
-                            color: Colors.white.withValues(alpha: 0.6),
+                            color: context.colors.textSecondary,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -151,20 +150,20 @@ class UserHeaderCard extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 8,
-                            vertical: 2,
+                            vertical: 3,
                           ),
                           decoration: BoxDecoration(
                             color: context.colors.primary.withValues(
                               alpha: 0.15,
                             ),
-                            borderRadius: BorderRadius.circular(6),
+                            borderRadius: context.radius.xsBorder,
                           ),
                           child: Text(
                             'موظف',
-                            style: TextStyle(
+                            style: context.typography.labelSmall.copyWith(
                               color: context.colors.primary,
-                              fontSize: 10,
-                              fontWeight: FontWeight.bold,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                         ),
@@ -173,8 +172,8 @@ class UserHeaderCard extends StatelessWidget {
                         Text(
                           state.managerProfile?.data?.name ?? 'المدير العام',
                           style: context.typography.titleMedium.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
+                            fontWeight: FontWeight.w700,
+                            color: context.colors.textPrimary,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -183,7 +182,7 @@ class UserHeaderCard extends StatelessWidget {
                         Text(
                           'شركة: ${state.managerProfile?.data?.company ?? ''}',
                           style: context.typography.bodySmall.copyWith(
-                            color: Colors.white.withValues(alpha: 0.6),
+                            color: context.colors.textSecondary,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -192,18 +191,18 @@ class UserHeaderCard extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 8,
-                            vertical: 2,
+                            vertical: 3,
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.cyanAccent.withValues(alpha: 0.15),
-                            borderRadius: BorderRadius.circular(6),
+                            color: context.colors.info.withValues(alpha: 0.15),
+                            borderRadius: context.radius.xsBorder,
                           ),
-                          child: const Text(
+                          child: Text(
                             'مسؤول النظام',
-                            style: TextStyle(
-                              color: Colors.cyanAccent,
-                              fontSize: 10,
-                              fontWeight: FontWeight.bold,
+                            style: context.typography.labelSmall.copyWith(
+                              color: context.colors.info,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                         ),
@@ -218,6 +217,7 @@ class UserHeaderCard extends StatelessWidget {
                     backgroundColor: context.colors.error.withValues(
                       alpha: 0.12,
                     ),
+                    minimumSize: const Size(44, 44),
                     padding: const EdgeInsets.all(10),
                   ),
                   onPressed: () {

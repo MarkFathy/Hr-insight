@@ -35,7 +35,8 @@ class AttendanceConfirmationDialog extends StatelessWidget {
     final colors = context.colors;
     final typography = context.typography;
 
-    final actionTitle = isCheckIn ? 'تسجيل الحضور' : 'تسجيل الإنصراف';
+    final titleText = isCheckIn ? 'تأكيد بصمة الحضور' : 'تأكيد بصمة الإنصراف';
+    final confirmText = isCheckIn ? 'تأكيد الحضور' : 'تأكيد الإنصراف';
     final actionSubtitle = isCheckIn
         ? 'تأكيد تسجيل حضورك اليومي في موقع العمل المعتمد'
         : 'تأكيد تسجيل انصرافك وانتهاء ساعات العمل اليومية';
@@ -46,203 +47,159 @@ class AttendanceConfirmationDialog extends StatelessWidget {
 
     return Dialog(
       backgroundColor: Colors.transparent,
+      elevation: 0,
       insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-      child: Container(
-        constraints: const BoxConstraints(maxWidth: 400),
-        decoration: BoxDecoration(
-          color: colors.surface,
-          borderRadius: context.radius.lgBorder,
-          border: Border.all(color: colors.border),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: 400,
+          maxHeight: MediaQuery.sizeOf(context).height * 0.86,
         ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // Fingerprint Glowing Header Icon
-              Center(
-                child: Stack(
-                  alignment: Alignment.center,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: colors.surface,
+            borderRadius: context.radius.lgBorder,
+            border: Border.all(color: colors.border),
+          ),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // Title & Subtitle
+                Text(
+                  titleText,
+                  textAlign: TextAlign.center,
+                  style: typography.titleLarge.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: colors.textPrimary,
+                  ),
+                ),
+                6.ph,
+                Text(
+                  actionSubtitle,
+                  textAlign: TextAlign.center,
+                  style: typography.bodySmall.copyWith(
+                    color: colors.textSecondary,
+                    height: 1.45,
+                  ),
+                ),
+                16.ph,
+
+                // Live Digital Clock & Date Box (Isolated rebuilds)
+                AttendanceLiveClock(
+                  isCheckIn: isCheckIn,
+                  checkInTime: checkInTime,
+                ),
+                12.ph,
+
+                // GPS Notice
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Container(
-                      width: 78,
-                      height: 78,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: themeColor.withValues(alpha: 0.12),
-                        border: Border.all(
-                          color: themeColor.withValues(alpha: 0.25),
-                          width: 1.5,
-                        ),
+                    ExcludeSemantics(
+                      child: Icon(
+                        Icons.my_location_rounded,
+                        size: 14,
+                        color: colors.textSecondary,
                       ),
                     ),
-                    Container(
-                      width: 60,
-                      height: 60,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: themeColor.withValues(alpha: 0.2),
-                      ),
-                      child: Icon(
-                        Icons.fingerprint_rounded,
-                        color: themeColor,
-                        size: 38,
+                    6.pw,
+                    Flexible(
+                      child: Text(
+                        'يتم التحقق من النطاق الجغرافي للمكتب (GPS) تلقائياً',
+                        textAlign: TextAlign.center,
+                        style: typography.labelSmall.copyWith(
+                          color: colors.textSecondary,
+                        ),
                       ),
                     ),
                   ],
                 ),
-              ),
-              14.ph,
+                20.ph,
 
-              // Action Badge Tag
-              Center(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: themeColor.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: themeColor.withValues(alpha: 0.3),
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(actionIcon, size: 13, color: themeColor),
-                      5.pw,
-                      Text(
-                        actionTitle,
-                        style: typography.labelSmall.copyWith(
-                          color: themeColor,
-                          fontWeight: FontWeight.bold,
+                // Action Buttons Row
+                Row(
+                  children: [
+                    // Cancel Button
+                    Expanded(
+                      flex: 2,
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minHeight: context.sizes.buttonHeight,
+                        ),
+                        child: OutlinedButton(
+                          onPressed: () => NavigationHelper.pop(context),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: colors.textPrimary,
+                            side: const BorderSide(color: Color(0x24EEF0F5)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: context.radius.smBorder,
+                            ),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 12,
+                            ),
+                          ),
+                          child: Text(
+                            'إلغاء',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: typography.labelLarge.copyWith(
+                              color: colors.textPrimary,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                    12.pw,
+
+                    // Confirm Button
+                    Expanded(
+                      flex: 3,
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minHeight: context.sizes.buttonHeight,
+                        ),
+                        child: ElevatedButton.icon(
+                          onPressed: () {
+                            NavigationHelper.pop(context);
+                            onConfirm();
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: themeColor,
+                            foregroundColor: const Color(0xFF0B0D14),
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: context.radius.smBorder,
+                            ),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 12,
+                            ),
+                          ),
+                          icon: Icon(
+                            actionIcon,
+                            size: 18,
+                            color: const Color(0xFF0B0D14),
+                          ),
+                          label: Text(
+                            confirmText,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: typography.labelLarge.copyWith(
+                              color: const Color(0xFF0B0D14),
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-              10.ph,
-
-              // Title & Subtitle
-              Text(
-                'تأكيد بصمة $actionTitle',
-                textAlign: TextAlign.center,
-                style: typography.titleLarge.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                  fontSize: 18,
-                ),
-              ),
-              6.ph,
-              Text(
-                actionSubtitle,
-                textAlign: TextAlign.center,
-                style: typography.caption.copyWith(
-                  color: colors.textSecondary,
-                  fontSize: 12,
-                  height: 1.35,
-                ),
-              ),
-              16.ph,
-
-              // Live Digital Clock & Date Box (Isolated rebuilds)
-              AttendanceLiveClock(
-                isCheckIn: isCheckIn,
-                checkInTime: checkInTime,
-              ),
-              14.ph,
-
-              // GPS Notice
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.my_location_rounded,
-                    size: 13,
-                    color: colors.primary,
-                  ),
-                  6.pw,
-                  Flexible(
-                    child: Text(
-                      'يتم التحقق من النطاق الجغرافي للمكتب (GPS) تلقائياً',
-                      style: typography.caption.copyWith(
-                        color: colors.textTertiary,
-                        fontSize: 10,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              18.ph,
-
-              // Action Buttons Row
-              Row(
-                children: [
-                  // Cancel Button
-                  Expanded(
-                    flex: 2,
-                    child: SizedBox(
-                      height: 48,
-                      child: OutlinedButton(
-                        onPressed: () => NavigationHelper.pop(context),
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: colors.textSecondary,
-                          side: BorderSide(
-                            color: colors.border.withValues(alpha: 0.5),
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                        ),
-                        child: Text(
-                          'إلغاء',
-                          style: typography.titleSmall.copyWith(
-                            color: colors.textSecondary,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  12.pw,
-
-                  // Confirm Button
-                  Expanded(
-                    flex: 3,
-                    child: SizedBox(
-                      height: 48,
-                      child: ElevatedButton.icon(
-                        onPressed: () {
-                          NavigationHelper.pop(context);
-                          onConfirm();
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: themeColor,
-                          foregroundColor: Colors.black,
-                          elevation: 2,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                        ),
-                        icon: Icon(actionIcon, size: 18, color: Colors.black),
-                        label: Text(
-                          isCheckIn ? 'تأكيد الحضور' : 'تأكيد الإنصراف',
-                          style: typography.titleSmall.copyWith(
-                            color: Colors.black,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 13,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hr_app/core/constants/app_constants.dart';
 import 'package:hr_app/core/extensions/extensions.dart';
 import 'package:hr_app/core/shared/widgets/animated_switch.dart';
+import 'package:hr_app/core/shared/widgets/app_loading.dart';
 import 'package:hr_app/core/shared/widgets/app_text_field.dart';
 import 'package:hr_app/core/utils/entrance_fader.dart';
 import 'package:hr_app/features/authentication/presentation/bloc/auth_bloc.dart';
@@ -80,7 +81,8 @@ class EmployeeWorkInfoStep extends StatelessWidget {
                                         height: 50,
                                         decoration: BoxDecoration(
                                           shape: BoxShape.circle,
-                                          color: context.colors.surfaceContainer,
+                                          color:
+                                              context.colors.surfaceContainer,
                                           border: Border.all(
                                             color: context.colors.border,
                                           ),
@@ -112,14 +114,7 @@ class EmployeeWorkInfoStep extends StatelessWidget {
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 8),
                             child: (bloc.state is AuthLoadingState)
-                                ? SizedBox(
-                                    width: 28,
-                                    height: 28,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2.5,
-                                      color: Theme.of(context).primaryColor,
-                                    ),
-                                  )
+                                ? const AppSpinner(size: 24, strokeWidth: 2.2)
                                 : ElevatedButton(
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: Theme.of(
